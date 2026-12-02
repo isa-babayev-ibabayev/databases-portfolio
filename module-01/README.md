@@ -71,7 +71,7 @@ I want to learn how databases work, how to write SQL queries, and how SQLite can
 
 - **Task 1 — Portfolio setup**
   - [x] Repository created from the course template, personalized, committed, and protected by `.gitignore`.
-  - [ ] Human confirmation: verify the instructor's private collaborator access in GitHub settings.
+  - [x] Instructor collaborator access verified through the repository's private GitHub settings.
 - **Task 2 — Git and Markdown**
   - [x] Commits, Markdown links, remote Task Pod collaboration, and reciprocal GitHub peer reviews are documented.
   - [ ] The original in-person neighboring-pod jigsaw is not claimed because I did not attend that classroom session.
@@ -150,9 +150,8 @@ I generated, executed, profiled, and verified a SQL query using ChatGPT.
 
 ## Human confirmation still required
 
-The technical evidence is complete, but these historical or private matters cannot be established from the repository alone:
+The technical evidence is complete. Instructor collaborator access was verified through private GitHub settings; no private access details are published here. The following historical matters are not claimed beyond the available evidence:
 
-- Whether the instructor is listed as a collaborator and whether any invitation is accepted or pending.
 - The exact online-meeting date, discussion details, and implementation-task division are not documented and are therefore not claimed.
 - No participation in the in-person neighboring-pod discussion is claimed because I did not attend the original Module 1 classroom session.
 - Whether a separate historical SQL Island gameplay-progress screenshot exists outside this repository. Game completion itself is verified by the certificate.
