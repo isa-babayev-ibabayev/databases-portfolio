@@ -35,7 +35,7 @@
 **Learning goal:** Explain — with a measurement, not a slide — the difference between an **embedded** database and a **client/server** database, and why most local apps should not run a server.
 
 **Evidence:**
-- [Telemetry analysis](telemetry-analysis.md) — compares SQLite with a client/server database using the measured row count, database size, and query times.
+- [Telemetry analysis](telemetry-analysis.md) — measures the SQLite workload and uses those results to explain when an embedded database is appropriate, while comparing client/server characteristics conceptually.
 - [Recorded telemetry query results](telemetry-query-results.txt) — contains the executed query outputs and measured timings.
 
 ### Learning Goal 5 — Load and query real SQLite data with bound parameters
@@ -43,11 +43,13 @@
 **Learning goal:** Load real rows into SQLite and query them from Python using **bound parameters**.
 
 **Evidence:**
-- [Python telemetry loader](load_telemetry.py) — creates the SQLite table and loads real CSV rows with five `?` bound parameters.
+- [Python telemetry loader](load_telemetry.py) — creates the SQLite table and loads reproducibly generated synthetic CSV rows with five `?` bound parameters.
+- [Parameterized Python SELECT](parameterized-select.py) — opens the existing database in read-only mode and uses `WHERE machine = ?` with the machine value supplied separately.
+- [Recorded parameterized SELECT result](parameterized-select-results.txt) — proves that the Python query returned 57,600 rows for `cnc-02`.
 - [Telemetry queries](telemetry-queries.sql) — contains the SQL used to aggregate and filter the imported rows.
 - [Recorded telemetry query results](telemetry-query-results.txt) — proves the queries executed against 172,800 imported rows.
 
-**Scope note:** Bound parameters are directly evidenced for Python ingestion; the committed analytical `SELECT` queries are SQL files, not parameterized Python `SELECT` calls.
+In Python's `sqlite3` API, `?` is a placeholder. The value is passed separately as a tuple, so it is handled as data rather than being concatenated into the SQL text. This is safer for user-provided values and also makes the query easy to reuse.
 
 ### Learning Goal 6 — Verify LLM-generated SQL before trusting it
 
@@ -57,6 +59,7 @@
 - [AI-generated SQL](task7-ai-query.sql) — preserves the query that was tested.
 - [AI verification report](task7-ai-verification.md) — records the prompt, results, boundary checks, limitations, and verification reasoning.
 - [Query-plan output](task7-plan.txt) — proves that `EXPLAIN QUERY PLAN` was used to inspect execution.
+- [Reconstructed boundary-test SQL](task7-boundary-verification.sql) and [recorded results](task7-boundary-verification.txt) — preserve the exact reproducible predicates added during the final verification pass.
 
 ## What I Plan to Explore
 
@@ -66,15 +69,19 @@ I want to learn how databases work, how to write SQL queries, and how SQLite can
 
 ## Practical Tasks
 
-- [ ] Task 1 — Portfolio setup
-- [ ] Task 2 — Git and Markdown
-- [x] Task 3 — Install database tools
-- [x] Task 4 — SQLite shell
-- [ ] Task 5 — SQL Island
-- [x] Task 6 — Machine telemetry
-- [x] Task 7 — AI-assisted SQL verification
+- **Task 1 — Portfolio setup**
+  - [x] Repository created from the course template, personalized, committed, and protected by `.gitignore`.
+  - [ ] Human confirmation: verify the instructor's private collaborator access in GitHub settings.
+- **Task 2 — Git and Markdown**
+  - [x] Commits, Markdown links, and reciprocal GitHub peer reviews are preserved.
+  - [ ] Human confirmation: document the original Task Pod division and neighboring-pod discussion only if those activities occurred.
+- [x] **Task 3 — Install database tools** — locked dependencies and saved version output are present.
+- [x] **Task 4 — SQLite shell** — original output, dump, personal explanation, and a clearly dated supplemental command transcript are present.
+- [x] **Task 5 — SQL Island** — completion certificate and written answers are present. The separate historical in-game progress screenshot requested by the workbook was not found.
+- [x] **Task 6 — Machine telemetry** — reproducible synthetic telemetry, import code, queries, measurements, and saved results are present.
+- [x] **Task 7 — AI-assisted SQL verification** — query, results, plan, exact reconstructed boundary SQL, and limitations are documented.
 
-The checked tasks have direct technical evidence in this portfolio. Task 5 has a completion certificate, but the separate in-game progress screenshot requested by the workbook is not present. The remaining unchecked tasks require evidence beyond the technical files currently preserved here.
+The unchecked items above require genuine student confirmation rather than technical reconstruction. They are not claimed as completed here.
 
 ## Evidence and Results
 
@@ -117,19 +124,19 @@ The sections below link to the saved commands, query results, measurements, expl
 
 I found the `.dump` command especially useful because it exports a database into SQL statements, allowing me to rebuild the database without uploading the original database file.
 
-I also learned that `.tables` lists tables, `.schema` displays their structure, and `.timer on` measures query execution time.
+I also learned that `.tables` lists tables, `.schema` displays their structure, and `.timer on` measures query execution time. The [original saved shell output](shell-tour.txt) and [original SQL dump](tour.sql) are preserved. A [supplemental command script](shell-tour-supplement.sql) and [genuine execution transcript](shell-tour-supplement.txt), produced after the original session in a disposable in-memory database, demonstrate `.help`, `.tables`, `.schema`, `.mode column`, `.headers on`, `.timer on`, a query, and `.dump` together.
 
-For my CNC vibration example, the highest measurements were 1.2 for cnc-01 and 2.4 for cnc-02. My first timed query took approximately 0.0277 seconds.
+For my CNC vibration example, the highest measurements were 1.2 for cnc-01 and 2.4 for cnc-02. The preserved original shell output records a real query time of 0.005283 seconds.
 
 ## Task 5 - SQL Island
 
 I completed the SQL Island learning game and received a Certificate of Completion.
 
-[Read my SQL Island reflection and view my certificate](sql-island.md)
+[Read my SQL Island reflection and view my locally preserved certificate](sql-island.md)
 
 ## Task 6 - CNC Telemetry Database
 
-I generated and analyzed 172,800 CNC measurements using Python and SQLite.
+I reproducibly generated and analyzed 172,800 synthetic CNC telemetry measurements using Python and SQLite.
 
 [Read my Task 6 analysis and query results](telemetry-analysis.md)
 
@@ -137,7 +144,16 @@ I generated and analyzed 172,800 CNC measurements using Python and SQLite.
 
 I generated, executed, profiled, and verified a SQL query using ChatGPT.
 
-[Read my Task 7 verification report](task7-ai-verification.md)
+[Read my Task 7 verification report](task7-ai-verification.md), including the newly reconstructed exact boundary predicates and their independently rerun results.
+
+## Human confirmation still required
+
+The technical evidence is complete, but these historical or private matters cannot be established from the repository alone:
+
+- Whether the instructor is listed as a collaborator and whether any invitation is accepted or pending.
+- What contact exchange, idea sharing, implementation-task division, or in-class explanation occurred with Tunay.
+- Whether the neighboring-pod embedded-versus-server discussion occurred and, if so, its participants and conclusions.
+- Whether a separate historical SQL Island gameplay-progress screenshot exists outside this repository. Game completion itself is verified by the certificate.
 
 ## Final Module 1 Reflection
 

@@ -1,6 +1,8 @@
 # Story Seed – Smart Industrial Machine Monitoring
 
-Marta Weber is a maintenance engineer working at a small manufacturing company in Gütersloh, Germany. She is responsible for monitoring three CNC machines and preventing unexpected machine failures. However, the company has a limited budget and cannot justify expensive cloud infrastructure for its local monitoring system. Marta needs to decide which machine should receive maintenance priority based on its vibration measurements. The first question the database must answer is: **Which CNC machine recorded the highest vibration level during the last two days?** The data consists of temperature, vibration and spindle-load measurements collected every three seconds from three CNC machines. For the prototype, the data can be generated reproducibly using a Python script with a fixed random seed of 42, producing 172,800 records that are stored locally in SQLite. This matters to Marta because early detection of abnormal machine behaviour can help reduce unexpected downtime and maintenance costs. It also matters to me as an Industrial Engineering student because it connects database technology with industrial automation, predictive maintenance and data-driven decision-making.
+**Documentation note:** Marta Weber is an illustrative engineering persona used for this proposed scenario, not a claim about a verified real employee. The initial skills and expectations below were documented retrospectively on 26 November 2026; they are not presented as notes written during the original Module 1 session.
+
+Marta Weber is presented as a maintenance engineer at a small manufacturing company in Gütersloh, Germany. In this scenario, she monitors three simulated CNC machines and wants to prevent unexpected machine failures. The company has a limited budget and cannot justify expensive cloud infrastructure for its local monitoring prototype. Marta needs to decide which machine should receive maintenance priority based on its simulated vibration measurements. The first question the database must answer is: **Which CNC machine recorded the highest vibration level during the last two days?** The prototype uses reproducibly generated synthetic temperature, vibration, and spindle-load measurements at three-second intervals for three simulated CNC machines. A Python script with a fixed random seed of 42 produces 172,800 records that are stored locally in SQLite. This matters in the scenario because early detection of abnormal machine behaviour can help reduce unexpected downtime and maintenance costs. It also matters to me as an Industrial Engineering student because it connects database technology with industrial automation, predictive maintenance and data-driven decision-making.
 
 ## Initial Skills and Expectations
 
@@ -26,7 +28,7 @@ I am an Industrial Engineering student at Hochschule Bielefeld. I am particularl
 
 ### My Expectations
 
-At the beginning of this course, I wanted to:
+When documenting Module 1 retrospectively, I recorded these expectations from the beginning of the course:
 
 - Understand how databases work and how they are structured.
 - Develop practical SQL skills.

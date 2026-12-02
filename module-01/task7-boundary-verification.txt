@@ -1,0 +1,33 @@
+Supplemental Task 7 boundary verification
+Performed: 2026-12-02
+Provenance: newly reconstructed and rerun verification; not a verbatim copy of
+the original classroom commands.
+Database: module-01/telemetry.db, opened read-only
+Database SHA-256: 5E412C5A668AE0FD7E4CD952EB85397772B9FC27A241D1922BE14A149B565045
+
+Command (PowerShell):
+Get-Content -Raw module-01\task7-boundary-verification.sql | sqlite3 -readonly module-01\telemetry.db
+
+Output:
+test                 rows
+-------------------  ----
+Exactly at 18:00:00  6
+
+test                     rows
+-----------------------  -----
+After 18:00:00 each day  43194
+
+test                   rows
+---------------------  ------
+After fixed timestamp  129597
+
+Interpretation:
+- time(ts) = '18:00:00' found six rows: three machines on each of two days.
+- time(ts) > '18:00:00' excluded the six exact-boundary rows and selected
+  43,194 evening rows. It covers after 18:00 until midnight on each day, not a
+  complete overnight interval that also includes early morning.
+- ts > '2026-01-05 18:00:00' selected 129,597 rows because it included every
+  later timestamp, including daytime readings on subsequent days.
+
+SQLite exited with status 0. A separate read-only PRAGMA integrity_check
+returned ok. The database SHA-256 remained unchanged after verification.

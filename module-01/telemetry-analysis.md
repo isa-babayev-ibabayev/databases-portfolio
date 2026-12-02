@@ -2,11 +2,11 @@
 
 ## Objective
 
-The objective was to generate CNC machine telemetry, load it into SQLite, and answer three practical questions using SQL.
+The objective was to generate synthetic CNC machine telemetry, load it into SQLite, and answer three practical questions using SQL.
 
 ## 1. Dataset
 
-I generated data for three CNC machines over two days, with one measurement per machine every three seconds.
+I reproducibly generated simulated data for three CNC machines over two days, with one synthetic measurement per machine every three seconds and a fixed random seed of 42.
 
 - Total records: 172,800
 - Records per machine: 57,600
@@ -25,6 +25,22 @@ The loader uses parameterized SQL with five question-mark placeholders:
 INSERT INTO readings VALUES (?, ?, ?, ?, ?)
 
 This separates the SQL statement from the data values.
+
+I later added a minimal read-only Python `SELECT` demonstration using the same safe binding pattern:
+
+```python
+cursor.execute(
+    """
+    SELECT machine, COUNT(*) AS reading_count
+    FROM readings
+    WHERE machine = ?
+    GROUP BY machine
+    """,
+    ("cnc-02",),
+)
+```
+
+The `?` placeholder is part of the SQL, while `("cnc-02",)` supplies the value separately. This avoids concatenating user-provided text into the statement. The [source code](parameterized-select.py) opens `telemetry.db` in read-only mode, and its [saved execution result](parameterized-select-results.txt) records 57,600 rows for `cnc-02`.
 
 ## 3. SQL query results
 

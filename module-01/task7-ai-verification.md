@@ -44,7 +44,7 @@ SQLite performed a full-table scan and used temporary B-trees for grouping and s
 
 ## 6. Verification test
 
-I compared filtering by the time of day against filtering after a fixed date and time.
+I compared filtering by the time of day against filtering after a fixed date and time. The original saved counts are preserved in `task7-boundary-test.txt`. Because the exact historical statements were not preserved, I reconstructed and reran the three predicates on 2 December 2026. The new SQL is explicitly labeled as supplemental verification rather than a verbatim transcript of the original session.
 
 | Test | Records |
 |---|---:|
@@ -52,7 +52,9 @@ I compared filtering by the time of day against filtering after a fixed date and
 | After 18:00 on each day | 43,194 |
 | After 2026-01-05 18:00:00 | 129,597 |
 
-The second filter includes daytime records from subsequent days, so it does not answer the same question.
+`time(ts) > '18:00:00'` is evaluated independently for each calendar day and returned 43,194 rows. It means after 18:00 until midnight, not a complete overnight interval that also includes early morning.
+
+`ts > '2026-01-05 18:00:00'` returned 129,597 rows because it includes every later timestamp, including daytime records on subsequent days. It therefore does not answer the same question.
 
 The strict greater-than comparison also excludes records taken exactly at 18:00.
 
@@ -70,3 +72,5 @@ I learned to verify AI-generated SQL instead of trusting it immediately. Checkin
 - [Query results](task7-results.txt)
 - [Execution plan](task7-plan.txt)
 - [Boundary test](task7-boundary-test.txt)
+- [Reconstructed exact boundary SQL](task7-boundary-verification.sql)
+- [Rerun boundary results and provenance](task7-boundary-verification.txt)

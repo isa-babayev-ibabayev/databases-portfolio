@@ -4,9 +4,11 @@
 
 I successfully finished the SQL Island learning game and received its Certificate of Completion on 19 October 2026.
 
-[View my completion certificate](https://sql-island.cs.uni-kl.de/cert.php?id=318873e25d)
+[View my completion certificate](https://sql-island.informatik.uni-kl.de/cert.php?id=318873e25d)
 
 ![SQL Island Certificate of Completion](pictures/sql-island-certificate.png)
+
+The local certificate image above is the primary preserved evidence. Its certificate ID is `318873e25d`. The workbook's separate historical in-game progress screenshot was not found in the repository; this does not change the verified game-completion status.
 
 ## 1. What did I learn about databases and SQL?
 

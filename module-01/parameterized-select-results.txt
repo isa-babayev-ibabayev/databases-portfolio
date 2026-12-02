@@ -1,0 +1,24 @@
+Supplemental parameterized SELECT verification
+Performed: 2026-12-02
+Python: 3.14.5
+Database: module-01/telemetry.db, opened with mode=ro and PRAGMA query_only=ON
+Database SHA-256: 5E412C5A668AE0FD7E4CD952EB85397772B9FC27A241D1922BE14A149B565045
+
+Command:
+.\.venv\Scripts\python.exe -B module-01\parameterized-select.py cnc-02
+
+Output:
+database: module-01/telemetry.db (read-only)
+bound parameter: 'cnc-02'
+result: cnc-02 | 57600 rows
+
+Safety check command:
+.\.venv\Scripts\python.exe -B module-01\parameterized-select.py "cnc-02' OR 1=1 --"
+
+Safety check output:
+database: module-01/telemetry.db (read-only)
+bound parameter: "cnc-02' OR 1=1 --"
+result: no matching machine
+
+Both commands exited with status 0. The injection-like text was treated as a
+value, not as executable SQL, because it was supplied through the ? placeholder.

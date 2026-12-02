@@ -36,7 +36,7 @@ I found it interesting that two apparently similar filtering approaches produced
 
 This demonstrated how a small difference in SQL logic can significantly affect the results and potentially lead to incorrect industrial decisions.
 
-There are still some documentation improvements I need to make, particularly preserving the exact SQL statements used for boundary testing.
+During the final documentation pass, I addressed the missing reproducibility detail by adding the exact reconstructed boundary-test SQL and clearly labeling it as a later verification rather than an original classroom transcript.
 
 ## 5. How was your interaction with peers and instructors?
 
