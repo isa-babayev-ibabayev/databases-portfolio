@@ -40,7 +40,7 @@ During the final documentation pass, I addressed the missing reproducibility det
 
 ## 5. How was your interaction with peers and instructors?
 
-My Task Pod partner was Tunay. We used GitHub as a platform for sharing our portfolios and receiving feedback.
+Although I did not attend the original Module 1 classroom session, I collaborated remotely with my Task Pod partner, Tunay Daldaban, through an online meeting to work on Module 1. We also used GitHub to review each other's portfolios and exchange technical feedback. This online collaboration is not presented as participation in the in-person neighboring-pod jigsaw.
 
 Tunay reviewed my work for Tasks 6 and 7 through GitHub Issue #1. His feedback helped me evaluate my SQL queries, telemetry analysis, execution plans and interpretation of time-filtering conditions.
 

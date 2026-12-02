@@ -73,8 +73,8 @@ I want to learn how databases work, how to write SQL queries, and how SQLite can
   - [x] Repository created from the course template, personalized, committed, and protected by `.gitignore`.
   - [ ] Human confirmation: verify the instructor's private collaborator access in GitHub settings.
 - **Task 2 — Git and Markdown**
-  - [x] Commits, Markdown links, and reciprocal GitHub peer reviews are preserved.
-  - [ ] Human confirmation: document the original Task Pod division and neighboring-pod discussion only if those activities occurred.
+  - [x] Commits, Markdown links, remote Task Pod collaboration, and reciprocal GitHub peer reviews are documented.
+  - [ ] The original in-person neighboring-pod jigsaw is not claimed because I did not attend that classroom session.
 - [x] **Task 3 — Install database tools** — locked dependencies and saved version output are present.
 - [x] **Task 4 — SQLite shell** — original output, dump, personal explanation, and a clearly dated supplemental command transcript are present.
 - [x] **Task 5 — SQL Island** — completion certificate and written answers are present. The separate historical in-game progress screenshot requested by the workbook was not found.
@@ -95,10 +95,12 @@ The sections below link to the saved commands, query results, measurements, expl
 
 ### My Task Pod
 
+Although I did not attend the original Module 1 classroom session, I collaborated remotely with my Task Pod partner, Tunay Daldaban, through an online meeting to work on Module 1. We also reviewed each other's GitHub portfolios and exchanged technical feedback. Our reciprocal peer reviews are documented in GitHub Issues. This remote collaboration is not presented as the in-person neighboring-pod jigsaw.
+
 - Task Pod member: [Tunay Daldaban](https://github.com/tunaydaldaban-beep/databases-portfolio)
 - Tunay reviewed my Tasks 6 and 7 in [my Module 1 peer-review issue](https://github.com/isa-babayev-ibabayev/databases-portfolio/issues/1).
 - I reviewed Tunay's Module 1 SQL and verification evidence in [his Module 1 peer-review issue](https://github.com/tunaydaldaban-beep/databases-portfolio/issues/1). I explicitly noted that I had not rerun his full dataset.
-- The available evidence does not document a specific task division or the neighboring-pod classroom jigsaw, so no such activity is claimed here.
+- The available evidence does not document a specific implementation-task division. Because I was absent from the original classroom session, I do not claim participation in its neighboring-pod jigsaw.
 
 ### Course and portfolio links
 
@@ -112,7 +114,7 @@ The sections below link to the saved commands, query results, measurements, expl
 
 **My completed work:** I created and configured my personal GitHub portfolio, installed the required database software, and verified the Python 3.14 environment.
 
-**Pod collaboration:** Tunay and I provided reciprocal reviews through GitHub Issues. The preserved evidence does not establish a specific division of implementation tasks.
+**Pod collaboration:** I was absent from the original Module 1 classroom session, but Tunay and I collaborated remotely through an online meeting and provided reciprocal reviews through GitHub Issues. The preserved evidence does not establish a specific division of implementation tasks, and this online collaboration is not claimed as the classroom neighboring-pod jigsaw.
 
 **Peer review:** Tunay reviewed my saved Task 6 and Task 7 evidence, and I reviewed Tunay's saved Module 1 SQL, query results, AI-verification report, and Python analysis.
 
@@ -151,8 +153,8 @@ I generated, executed, profiled, and verified a SQL query using ChatGPT.
 The technical evidence is complete, but these historical or private matters cannot be established from the repository alone:
 
 - Whether the instructor is listed as a collaborator and whether any invitation is accepted or pending.
-- What contact exchange, idea sharing, implementation-task division, or in-class explanation occurred with Tunay.
-- Whether the neighboring-pod embedded-versus-server discussion occurred and, if so, its participants and conclusions.
+- The exact online-meeting date, discussion details, and implementation-task division are not documented and are therefore not claimed.
+- No participation in the in-person neighboring-pod discussion is claimed because I did not attend the original Module 1 classroom session.
 - Whether a separate historical SQL Island gameplay-progress screenshot exists outside this repository. Game completion itself is verified by the certificate.
 
 ## Final Module 1 Reflection
