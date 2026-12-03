@@ -449,8 +449,29 @@ in this log, not an invented minute-by-minute account of what happened:
 
 **Date:** 15 October 2026  
 **Duration:** 15 minutes  
-**Participants:** İsa Babayev and Tunay Daldaban  
+**Participants:** Isa Babayev and Tunay Daldaban<br>
+**Topic:** Database modelling, relationships and data integrity<br>
 **Type of activity:** Discussion inside our own Task Pod, **not** the neighboring-pod activity in Task C.
+
+During our 15-minute pod discussion, we discussed the main concepts covered in
+Module 2 and their practical applications.
+
+- **Minutes 0–3:** We discussed the differences between conceptual, logical and
+  physical database models and why each stage is important.
+- **Minutes 3–6:** We compared primary keys and foreign keys and discussed how
+  they establish relationships between database tables.
+- **Minutes 6–9:** We discussed one-to-one, one-to-many and many-to-many
+  relationships using practical examples.
+- **Minutes 9–12:** We examined data integrity problems, including duplicate
+  records, invalid values, missing references and inconsistent data.
+- **Minutes 12–15:** We discussed how these concepts could be applied to an
+  industrial maintenance database containing machines, technicians,
+  maintenance jobs and spare parts.
+
+**Conclusion:** We concluded that proper database modelling, meaningful
+relationships and appropriate integrity constraints are essential for creating
+reliable and maintainable database systems. The discussion helped us connect
+theoretical database concepts with practical industrial engineering scenarios.
 
 We could not attend the class when Module 2 was introduced, so Tunay and I
 studied and discussed the material separately. We did not meet students from a
