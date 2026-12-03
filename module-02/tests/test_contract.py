@@ -52,6 +52,21 @@ class PydanticContractTests(unittest.TestCase):
                 done_on="2026-01-01", part_nos=["P-1", "P-1"]
             )
 
+    def test_job_part_numbers_match_part_model_format(self):
+        valid_job = contract.MaintenanceJob(
+            job_id=1, machine_id=1, technician_id=1,
+            done_on="2026-01-01", part_nos=["P-1001", "P-1002", "P-1003"]
+        )
+        self.assertEqual(valid_job.part_nos, ["P-1001", "P-1002", "P-1003"])
+
+        for invalid_part_no in ("P-ABC", "P-", "INVALID"):
+            with self.subTest(part_no=invalid_part_no):
+                with self.assertRaises(ValidationError):
+                    contract.MaintenanceJob(
+                        job_id=1, machine_id=1, technician_id=1,
+                        done_on="2026-01-01", part_nos=[invalid_part_no]
+                    )
+
 
 class DatabaseContractTests(unittest.TestCase):
     def setUp(self):

@@ -5,12 +5,30 @@
 The mandatory technical work is complete and reproducible. The repository now
 contains the supplied legacy fixture, four ER exercises, a corrected conceptual
 model, executable cardinality and integrity audits, Pydantic 2 models,
-SQLAlchemy 2 tables, generated SQLite DDL, and 11 automated tests. A fresh
+SQLAlchemy 2 tables, generated SQLite DDL, and 12 automated tests. A fresh
 rebuild reproduced all five intended defects and all tests passed.
 
-The optional EER and Mermaid stretchers were also attempted. Human activities
-remain pending: personal study and reflection, pod and cross-pod discussion,
-peer review/checkpoint, diagram selection, and Discord posting.
+The optional EER and Mermaid stretchers were also attempted. Later portfolio
+updates added the study log, Reflection 02, an in-pod discussion record, and
+reciprocal GitHub peer reviews. The neighboring-pod exchange and Discord post
+required by Task C have not occurred and are not claimed as complete.
+
+### Current clarification — 3 December 2026
+
+This clarification supersedes outdated status statements in the original
+October report without erasing its historical record. The shared
+`PART_NUMBER_PATTERN` now validates both `Part.part_no` and every
+`MaintenanceJob.part_nos` entry. The 12-test suite rejects `P-ABC`, `P-`, and
+`INVALID` while accepting `P-1001`, `P-1002`, and `P-1003`. The generated DDL
+is unchanged because this correction is application-level validation.
+
+SQLite enforces the declared keys, foreign keys (when the connection hook
+enables them), uniqueness, required values, and the nonnegative-price check. It
+does not independently enforce the `P-<digits>` text pattern or full calendar
+validity. `UNIQUE(technician.name)` is an explicit modeling assumption intended
+to prevent duplicate technician identities in this small corrected design; it
+is not a business fact established by the legacy schema and should be confirmed
+with the domain owner before a production migration.
 
 ## B. Repository and environment
 
@@ -31,7 +49,8 @@ peer review/checkpoint, diagram selection, and Discord posting.
 | SQLAlchemy | 2.1.5 |
 | Working directory | `module-02/` |
 
-The earlier `Module02/` directory contained a placeholder and was preserved.
+The obsolete `Module02/` placeholder was removed from `main`; `module-02/` is
+the only canonical Module 2 directory.
 
 ## C. Preservation of Module 1
 
@@ -51,16 +70,16 @@ files remain ignored.
 | Goal 4: code-first contract | [contract.py](contract.py), [corrected-schema.sql](corrected-schema.sql) | Schema built; DDL loaded into SQLite; tests passed | PASS |
 | Goal 5: missing rules | [integrity-audit.md](integrity-audit.md) and section H below | Rules allocated to application/database | PASS |
 | Task A: references and technical log | [study-log.md](study-log.md) | Official sources checked; Q&A verified experimentally | PASS (technical) |
-| Task A: genuine study | [study-log.md](study-log.md) | Requires student confirmation | PENDING |
+| Task A: genuine study | [study-log.md](study-log.md) | One hour independent study and a reported 15-minute pod discussion; instructor decides whether this satisfies the approximate duration | PARTIAL / HUMAN CONFIRMATION |
 | Task B: four sketches | [er-examples.md](er-examples.md) | Mermaid source reviewed; SQL proof executed | PASS |
-| Task B: student can explain diagrams | Human checkpoint | No evidence yet | PENDING |
+| Task B: student can explain diagrams | Study log, reflection, and reciprocal reviews | Written explanations exist; oral performance remains a checkpoint matter | DOCUMENTED |
 | Task C: pod exchange and agreed learning | Pending section in [study-log.md](study-log.md) | No meeting evidence supplied | PENDING |
 | Task C: Discord share | Suggested caption only | Nothing posted | PENDING |
 | Studio 1: reconstruct model | [er-audit.md](er-audit.md) | Counts and token split executed | PASS |
 | Studio 2: five defects | Audit SQL/results/analysis | Exact anomalies reproduced | PASS |
-| Studio 3: contract | Contract, DDL, tests | 11/11 tests pass | PASS |
-| Reflection four questions | [reflection.md](reflection.md) | Technical claims trace to outputs | PASS (draft) |
-| Personal reflection | Personal section | Student review required | PENDING |
+| Studio 3: contract | Contract, DDL, tests | 12/12 tests pass | PASS |
+| Reflection four questions | [reflection.md](reflection.md) | Technical claims trace to outputs | PASS |
+| Personal reflection | [Reflections/ref02.md](../Reflections/ref02.md) | Seven-section reflection is published; personal recollections remain student-owned | COMPLETE / HUMAN CLAIMS |
 | Optional 4: EER inheritance | [eer-stretcher.sql](eer-stretcher.sql) | Both schemas executed; expected failures captured | PASS (optional) |
 | Optional 5: Mermaid lab | [mermaid-lab.md](mermaid-lab.md) | Three diagrams and round-trip critique prepared | PARTIAL (optional; no CLI render/Discord) |
 
@@ -80,9 +99,9 @@ files remain ignored.
 | `contract.py` | Pydantic and SQLAlchemy contract plus DDL CLI |
 | `corrected-schema.sql` | Generated corrected SQLite DDL |
 | `tests/test_contract.py` | Isolated application and DB tests |
-| `test-results.txt` | Captured 11-test passing run |
-| `study-log.md` | References, questions, AI checks, diagram references, human placeholders |
-| `reflection.md` | Four-question technical reflection plus personal placeholder |
+| `test-results.txt` | Original 11-test run plus the later 12-test correction verification |
+| `study-log.md` | References, questions, AI checks, diagrams, reported in-pod study, and the honest Task C limitation |
+| `reflection.md` | Completed seven-section Module 2 reflection |
 | `eer-stretcher.sql`, `eer-stretcher-results.txt` | Optional inheritance comparison |
 | `mermaid-lab.md` | Optional diagram collection and round trip |
 | `technical-completion-report.md` | This independent-review handoff |
@@ -132,26 +151,32 @@ fixture, not proof of universal business limits.
 ## H. Data contract and missing business rules
 
 Pydantic models validate positive IDs, required/trimmed strings, `SN-`
-prefixes, real calendar dates, `P-<digits>` part numbers, nonnegative bounded
-`Decimal` prices, and unique structured part lists.
+prefixes, real calendar dates, nonnegative bounded `Decimal` prices, and
+unique structured part lists. A shared pattern validates `P-<digits>` for both
+`Part.part_no` and every item in `MaintenanceJob.part_nos`.
 
 SQLAlchemy defines Machine, Technician, MaintenanceJob, Part, and JobPart.
-Database guarantees include primary keys, unique machine serial and technician
-name, foreign keys, non-null fields, a nonnegative price check, and a composite
-JobPart primary key. A connection event enables `PRAGMA foreign_keys = ON`;
-the program printed `foreign_keys=1`.
+Database guarantees include primary keys, unique machine serials, foreign keys,
+non-null fields, a nonnegative price check, and a composite JobPart primary key.
+The unique technician-name constraint is a documented design assumption, not a
+rule inferred from the legacy data. A connection event enables
+`PRAGMA foreign_keys = ON`; the program printed `foreign_keys=1`.
 
-Application validation gives useful input errors and validates calendar dates.
-Database constraints remain authoritative across all writers for identity,
-uniqueness, references, and shared numeric invariants. SQLite's dynamic type
-system means `NUMERIC(9,2)` alone is not perfect domain validation.
+Application validation gives useful input errors and validates calendar dates
+and part-number syntax. Database constraints remain authoritative across all
+writers for declared identity, uniqueness, references, and shared numeric
+invariants. The current SQLite DDL does not include a part-number-format check,
+and SQLite's dynamic type system means `NUMERIC(9,2)` alone is not perfect
+domain validation.
 
 Migration must not silently repair the fixture: orphan job 3, duplicate
 `P-1003`, `unknown`, and each list token require an exception/owner decision.
 
 ## I. Test results
 
-Eleven tests ran and eleven passed; zero failed.
+The original 19 October record contains 11 passing tests. After the shared
+part-number validator and its focused test were added, 12 tests ran and 12
+passed; zero failed on 3 December 2026.
 
 Pydantic tests:
 
@@ -161,6 +186,7 @@ Pydantic tests:
 - missing required attribute;
 - invalid negative price;
 - duplicate part in job.
+- valid `P-<digits>` job parts accepted and `P-ABC`, `P-`, and `INVALID` rejected.
 
 Database tests:
 
@@ -173,9 +199,15 @@ Database tests:
 The first development run had six Pydantic import errors and one DDL formatting
 exception. These were fixed by avoiding postponed annotations in the
 dynamically loaded test module and converting the DDL compiler to text before
-normalization. The recorded final run is green.
+normalization. Both the preserved historical run and the current correction
+verification are green.
 
-## J. Human participation pending
+## J. Historical human-participation status and current remainder
+
+The following list recorded the situation when the original technical report
+was written. Later commits completed or documented personal study, Reflection
+02, the in-pod discussion, and reciprocal peer reviews. Those later artifacts
+supersede the corresponding pending items below.
 
 - Genuinely study the concepts and record the date/duration.
 - Review every diagram and practice explaining keys and cardinalities.
@@ -186,6 +218,12 @@ normalization. The recorded final run is green.
 - Select one diagram with the pod and post it to Discord.
 - Add the real discussion, reviewer, and Discord evidence.
 
+The remaining mandatory gap is Task C: a genuine neighboring-pod exchange,
+jointly agreed learning, joint diagram selection, and the Discord post. Task A
+records a 15-minute in-pod discussion plus about one hour of independent study;
+whether that satisfies the workbook's approximate 30-minute pod-study guidance
+is for the instructor to decide. No additional meeting is claimed.
+
 ## K. Risks and limitations
 
 - The official workbook marks content below its draft boundary as provisional.
@@ -195,9 +233,9 @@ normalization. The recorded final run is green.
   parse in this implementation.
 - A 1:1 child FK plus uniqueness enforces at most one child, not mandatory
   existence of a child for every parent.
-- Mermaid CLI was not installed. Syntax was checked against Mermaid's official
-  ER grammar and uses standard GitHub-supported `erDiagram`; visual rendering
-  should still be inspected on GitHub after push.
+- Mermaid CLI was not installed during the original implementation. The
+  diagrams were later visually inspected on GitHub and rendered without an
+  observed Mermaid error.
 - External links can change. The official workbook, SQLite, Mermaid, Pydantic,
   and SQLAlchemy sources were accessed during this work.
 
@@ -213,7 +251,10 @@ normalization. The recorded final run is green.
 
 ## M. Final status
 
-**Technical implementation complete, human activities pending.**
+**Technical implementation complete; Task C and the Task A duration decision
+remain human/instructor matters.**
 
-This status does not claim academic completion, pod participation, peer
-approval, personal study, or Discord submission.
+This status does not claim the missing neighboring-pod exchange, joint diagram
+selection, Discord submission, or instructor acceptance of the recorded Task A
+duration. Published reciprocal peer-review comments are separate verified
+evidence and do not replace Task C.

@@ -4,6 +4,7 @@ import argparse
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
+import re
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import (
@@ -22,6 +23,9 @@ from sqlalchemy import (
 )
 from sqlalchemy.engine import Engine
 from sqlalchemy.schema import CreateTable
+
+
+PART_NUMBER_PATTERN = r"^P-[0-9]+$"
 
 
 class ContractModel(BaseModel):
@@ -43,7 +47,7 @@ class Machine(ContractModel):
 
 
 class Part(ContractModel):
-    part_no: str = Field(pattern=r"^P-[0-9]+$")
+    part_no: str = Field(pattern=PART_NUMBER_PATTERN)
     description: str = Field(min_length=1)
     unit_price: Decimal = Field(ge=Decimal("0"), max_digits=9, decimal_places=2)
 
@@ -65,8 +69,8 @@ class MaintenanceJob(ContractModel):
     def parts_are_unique_and_well_formed(cls, values: list[str]) -> list[str]:
         if len(values) != len(set(values)):
             raise ValueError("a part may appear only once in a maintenance job")
-        if any(not value.startswith("P-") for value in values):
-            raise ValueError("part numbers must start with 'P-'")
+        if any(re.fullmatch(PART_NUMBER_PATTERN, value) is None for value in values):
+            raise ValueError("part numbers must use the P-<digits> format")
         return values
 
 

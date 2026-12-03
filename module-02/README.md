@@ -15,6 +15,8 @@ ignored; every result can be rebuilt from source.
 - [Pydantic and SQLAlchemy contract](contract.py)
 - [Generated corrected DDL](corrected-schema.sql)
 - [Automated tests](tests/test_contract.py) and [test output](test-results.txt)
+- [Optional EER inheritance comparison](eer-stretcher.sql) and [results](eer-stretcher-results.txt)
+- [Optional Mermaid ER lab](mermaid-lab.md)
 - [Reflection](reflection.md)
 - [Portfolio reflection — Ref 02](../Reflections/ref02.md)
 - [Technical completion report](technical-completion-report.md)
@@ -74,7 +76,7 @@ orphan insert was rejected. The databases are disposable and excluded by
 - [contract.py](contract.py) — defines Pydantic input models, SQLAlchemy tables, constraints, a normalized junction table, and automatic SQLite foreign-key enforcement.
 - [corrected-schema.sql](corrected-schema.sql) — records the generated database contract with primary keys, foreign keys, uniqueness, non-null fields, checks, and the JobPart composite key.
 - [tests/test_contract.py](tests/test_contract.py) — asserts application validation, database constraints, and the many-to-many relationship.
-- [test-results.txt](test-results.txt) — records the successful run of all 11 automated contract tests.
+- [test-results.txt](test-results.txt) — preserves the original 11-test run and records the later successful 12-test verification after the part-list validator was corrected.
 
 ### Learning Goal 5 — Recover the business rules the legacy schema omitted
 
@@ -82,11 +84,11 @@ orphan insert was rejected. The databases are disposable and excluded by
 
 **Verification evidence:**
 - [integrity-audit.md](integrity-audit.md) — derives missing identity, reference, value, date, and relationship rules from proven legacy defects.
-- [contract.py](contract.py) — enforces application rules for identifiers, serial and part formats, real dates, nonnegative prices, required values, structured part lists, and duplicate associations.
+- [contract.py](contract.py) — uses Pydantic to enforce identifiers, `P-<digits>` part numbers (including every `MaintenanceJob.part_nos` item), real dates, nonnegative prices, required values, structured part lists, and duplicate-association rejection.
 - [corrected-schema.sql](corrected-schema.sql) — enforces shared database rules through keys, foreign keys, uniqueness, non-null constraints, checks, and a junction table.
 - [tests/test_contract.py](tests/test_contract.py) — verifies that representative invalid values, orphan references, duplicate serials, negative prices, and duplicate job-part associations are rejected.
 
-**Enforcement note:** Pydantic validates real calendar dates; the SQLite DDL requires a non-null `DATE` value but does not by itself guarantee full calendar validity.
+**Enforcement note:** Pydantic validates real calendar dates and the `P-<digits>` format. The SQLite DDL enforces keys, references, uniqueness, required values, and a nonnegative-price check, but it does not independently enforce full calendar validity or the part-number text pattern.
 
 ## Module 2 Portfolio Status
 
@@ -94,7 +96,7 @@ The Module 2 technical exercises, database audits, ER diagrams, data contract,
 study log, and personal reflection are documented in this portfolio.
 
 The five learning goals are supported by the technical evidence linked above.
-The latest comprehensive audit also confirmed that all 11 automated contract
+The latest correction verification confirmed that all 12 automated contract
 tests passed.
 
 ### Personal Study and Reflection
@@ -114,6 +116,12 @@ I worked with my Task Pod partner, Tunay Daldaban.
 
 Our Module 2 study log documents our reported 15-minute discussion on
 15 October 2026.
+
+The workbook describes Task A as approximately 30 minutes of pod study. The
+portfolio also records about one hour of independent study, but it does not
+invent an additional pod meeting. Whether the existing study and online
+collaboration satisfy that approximate duration remains the instructor's
+decision.
 
 We also reviewed each other's Module 2 portfolios on GitHub:
 
@@ -140,7 +148,5 @@ separate activity and does not complete the missing Module 2 exchange.
 
 ### Repository Structure
 
-The canonical Module 2 implementation and supporting evidence are located
-in `module-02/`.
-
-The pre-existing `Module02/` directory is retained as an older placeholder.
+The canonical Module 2 implementation and supporting evidence are located in
+`module-02/`. The obsolete `Module02/` placeholder directory has been removed.

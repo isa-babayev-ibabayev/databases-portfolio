@@ -19,3 +19,16 @@ OK
 Classification:
 - Pydantic/application validation: 6 tests.
 - SQL/database constraints and relationships: 5 tests.
+
+Current correction verification:
+Recorded: 2026-12-03 (Europe/Berlin)
+Command:
+uv run --no-sync python -B -m unittest discover -s module-02/tests -v
+
+Added verification:
+- Valid job part numbers P-1001, P-1002 and P-1003 were accepted.
+- Invalid job part numbers P-ABC, P- and INVALID were rejected.
+- All original tests continued to pass.
+
+Ran 12 tests in 0.248s
+OK
