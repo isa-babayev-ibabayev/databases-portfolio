@@ -9,8 +9,8 @@
 > qty*price) of orders placed in 2025, ordered by revenue descending.
 
 The response saved in [task1-query.sql](task1-query.sql) matches the workbook
-reference query. It is recorded as an AI-assisted draft, not as independently
-student-authored SQL.
+reference query. I used it as an AI-assisted draft rather than presenting it as
+SQL that I wrote independently.
 
 ## AI prediction before execution
 

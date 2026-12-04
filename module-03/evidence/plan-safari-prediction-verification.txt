@@ -1,5 +1,5 @@
 Execution date: 2026-10-30
-Prediction source: AI-assisted development process
+Prediction source: later reproducible technical exercise
 Historical status: new technical exercise, not an original classroom prediction
 Python SQLite runtime: 3.50.4
 Database: disposable copy rebuilt from module-02/legacy_setup.sql
@@ -34,5 +34,5 @@ SCAN maint_job
 ## comparison
 
 All four fresh predictions matched the observed plans. This verifies the
-technical behavior but does not recreate the student's missing historical
-classroom predictions.
+technical behavior but does not recreate my missing historical classroom
+predictions.

@@ -162,20 +162,17 @@ index usage in the course Discord server:
 [My Module 3 Discord question](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859).
 No answer is claimed, and the post is separate from the two peer exchanges.
 
-| Portfolio area | Status |
-|---|---|
-| Five technical learning goals, Studios 1–4, optional Studio 5 | **VERIFIED** |
-| Task A participation and verified plans | **COMPLETE — I participated and the execution plans are verified** |
-| My Task A predictions | **COMPLETE — My predictions are documented and compared with the verified query plans** |
-| Task B algebra comparison | **COMPLETE — my workstream and Gemini comparison are documented** |
-| Task C neighboring-pod discussion | **PARTIALLY DOCUMENTED — technical conclusions verified; collaboration metadata incomplete** |
-| Curiosity Swap 1 | **DOCUMENTED — questions and neighboring-pod discussion preserved** |
-| Curiosity Swap 2 | **RETROSPECTIVE RECORD — exchange recalled; original question list not preserved** |
-| Technical curiosity SQL experiment | **VERIFIED — separate technical exercise** |
-| Reflection | **COMPLETE** |
-| Discord question | **COMPLETE — [Posted and linked](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859); no answer claimed** |
+## Portfolio summary
 
-The five technical learning goals are complete. The classroom record remains
-honest about what was not preserved: the main-pod duration, the Task C
-participants and duration, the neighboring macOS version and raw plan, the
-exact Gemini transcript, and the second exchange's original question list.
+My technical work covers the five learning goals, Studios 1–4, and optional
+Studio 5. The saved plans support Task A, and the notes preserve my later Task A
+predictions and Task B algebra comparison. Task C includes reproducible
+technical conclusions, although some collaboration details are missing. The
+first curiosity exchange is documented; the second is recorded from memory
+without its original question list. The separate curiosity experiment,
+reflection, and [Discord question](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859)
+are linked above.
+
+The records do not preserve the main-pod duration, the Task C participants and
+duration, the neighboring macOS version and raw plan, the exact Gemini
+transcript, or the second exchange's original question list.

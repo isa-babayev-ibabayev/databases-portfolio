@@ -482,19 +482,21 @@ and this post is not presented as a second person-to-person curiosity exchange.
 - The second exchange is a retrospective record, not independently preserved
   evidence of its original details.
 
-## 15. Final completion matrix
+## 15. Portfolio summary
 
-| Requirement | Status | Evidence or limitation |
-|---|---|---|
-| Five technical learning goals | **VERIFIED** | Queries, plans, benchmarks, injection demo, algebra mapping, tests |
-| Task A classroom work | **COMPLETE** | I participated; the differing shared predictions remain intact; the execution plans are verified |
-| My Task A predictions | **COMPLETE — DOCUMENTED AND COMPARED** | My predictions are present and match the saved execution plans; no separate pre-execution note is claimed |
-| Task B algebra comparison | **COMPLETE** | My selection expression, our Gemini comparison, and Sanjay's reflection document the contribution |
-| Task C neighboring-pod exchange | **PARTIALLY DOCUMENTED** | Technical conclusions verified; neighboring participants, duration, macOS version, and raw output were not preserved |
-| Studios 1–4 | **VERIFIED** | Task reports, SQL, plan evidence, benchmark and injection output |
-| Optional Studio 5 | **VERIFIED** | Three equivalent query forms and automated comparison |
-| Curiosity Swap 1 | **DOCUMENTED** | Three index questions, their sources, and the neighboring-pod discussion are recorded above |
-| Curiosity Swap 2 | **RETROSPECTIVE RECORD** | I remember the end-of-class exchange; the original question list was not preserved |
-| Technical curiosity SQL experiment | **VERIFIED** | Disposable SQL and saved output; separate from the two human exchanges |
-| Reflection | **VERIFIED AS DOCUMENTED** | Seven required reflection headings in `../Reflections/ref03.md` |
-| Discord follow-up | **COMPLETE** | [Module 3 question posted and linked](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859); no answer is required or claimed |
+- The queries, plans, benchmarks, injection demonstration, algebra mapping,
+  and tests cover the five technical learning goals and Studios 1–4.
+- Optional Studio 5 compares three equivalent query forms.
+- The Task A section preserves the differing group predictions, my later
+  predictions, and the saved execution plans.
+- The Task B section records my algebra expression, our Gemini comparison, and
+  Sanjay's supporting reflection.
+- The Task C technical conclusions are reproducible, but the neighboring
+  participants, duration, macOS version, and raw output were not preserved.
+- The first curiosity exchange has three questions and supporting sources. I
+  remember the second exchange, but its original question list was not saved.
+- The disposable curiosity experiment is separate from the classroom
+  exchanges.
+- [Reflection 03](../Reflections/ref03.md) and the
+  [Module 3 Discord question](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859)
+  are linked for context; no Discord answer is claimed.

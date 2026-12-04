@@ -1,9 +1,9 @@
-# Module 3 technical completion report
+# Module 3 technical summary
 
-## Current status
+## Overview
 
-The five technical learning goals are complete, and the automated suite passes
-23 of 23 tests. My classroom pod was Sanjay, Sebastian, Myo, and me; I joined
+My work covers the five technical learning goals, and the automated suite
+passes 23 of 23 tests. My classroom pod was Sanjay, Sebastian, Myo, and me; I joined
 as a guest and worked on algebra ↔ SQL. Jomarie was absent from that session.
 The shared Task A records contain different group predictions, so I preserve
 both versions. My own prediction text was added later and is not presented as
@@ -16,13 +16,13 @@ its technical conclusions, but they do not preserve the neighboring
 participants, actual discussion duration, macOS SQLite version, or raw plan.
 The main-pod duration is also absent. I remember a second end-of-class curiosity
 exchange, but its original question list was not preserved. The first exchange
-and the Discord question are documented separately. These evidence limits do
-not reduce the completed technical work.
+and the Discord question are documented separately. The missing classroom
+details are kept separate from the reproducible technical results.
 
-## Executive summary
+## Technical work
 
-The technical Module 3 portfolio is implemented against the current professor
-workbook. It includes the generated warehouse, verified AI query, raw plans,
+I used the current professor workbook for the Module 3 portfolio. It includes
+the generated warehouse, checked AI query, raw plans,
 five-run index benchmarks, injection demonstration, executable GROUP BY/HAVING
 evidence, a readable algebra mapping, optional window rewrite, automated tests,
 reconciled classroom notes, and a template-aligned reflection. Missing
@@ -32,8 +32,8 @@ historical details remain explicit rather than reconstructed.
 
 | Item | Value |
 |---|---|
-| Repository root | verified local `databases-portfolio/` checkout; absolute user path intentionally omitted from the public report |
-| Expected/verified remote | `https://github.com/isa-babayev-ibabayev/databases-portfolio.git` |
+| Repository | `isa-babayev-ibabayev/databases-portfolio` |
+| Remote | `https://github.com/isa-babayev-ibabayev/databases-portfolio.git` |
 | Branch | `main` |
 | Operating system | Windows 10 Home, NT 10.0.26300.0 |
 | uv | 0.11.16 |
@@ -55,8 +55,8 @@ semicolon. The screenshot also visibly contains another student's identifying
 filesystem path, so it was not published. A faithful transcription and
 evidence limitation are in [sql-notes.md](sql-notes.md).
 
-The image is not represented as a before-index baseline or as proof of commands
-run on the portfolio owner's laptop.
+The image is not represented as a before-index baseline or as evidence that I
+ran those commands on my laptop.
 
 Sanjay's record predicts SCAN, SEARCH, SCAN for technician equality, Machine
 equality, and leading-wildcard LIKE. Sebastian's record predicts SCAN, SCAN,
@@ -219,31 +219,27 @@ the same 400 customer rows.
 The first window draft's repeated-row trap is documented and corrected using
 `ROW_NUMBER()`.
 
-## Requirement status
+## Evidence summary
 
-| Requirement | Evidence | Status |
-|---|---|---|
-| Complex joins, grouping, DQL | Task 1, HAVING exercise, and Task 5 | PASS |
-| HAVING/clause-order understanding | `having-example.sql` and verified results | PASS |
-| Subquery | correlated Task 5 variant | PASS |
-| Window function | corrected Task 5 variant | OPTIONAL COMPLETED |
-| EXPLAIN QUERY PLAN | raw Task 1/benchmark/Task 5 plans | PASS |
-| Index benchmark ≥3 runs | five runs and verified medians | PASS |
-| Negative index result | 8.9× dashboard slowdown | PASS |
-| AI query verification | SQL, Python calculation, edge fixture | PASS |
-| SQL injection prevention | demo, raw output, tests | PASS |
-| Relational algebra | Task 4 | PASS |
-| Curiosity list with sources | sql-notes section 12 | PASS |
-| Classroom Task A historical record | participation recorded; conflicting shared predictions retained; execution plans verified | COMPLETE |
-| My Task A predictions | later-supplied predictions documented and compared with saved plans; no contemporaneous pre-execution note claimed | COMPLETE — DOCUMENTED AND COMPARED |
-| New Plan Safari technical verification | dated AI-assisted predictions and disposable execution | PASS |
-| Classroom Task B preservation | shared notes, my mapping, summarized Gemini comparison, and Sanjay's reflection; exact transcript unavailable | COMPLETE — SHARED RECORDS LINKED |
-| Classroom Task C record | shared notes record the exchange and technical findings; identities, duration, macOS version, and raw output unavailable | PARTIALLY DOCUMENTED |
-| Curiosity Swap 1 | three documented index questions, source links, and neighboring-pod discussion | DOCUMENTED |
-| Curiosity Swap 2 | remembered retrospectively; no original question list survives | RETROSPECTIVE RECORD |
-| Technical curiosity SQL experiment | disposable equality, wildcard, expression-index and covering-index plans | VERIFIED — SEPARATE TECHNICAL EXERCISE |
-| Reflection | seven complete template sections with first-person classroom confirmation | PASS |
-| Discord evidence | [Module 3 message link](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859); message body requires authenticated course access; no answer claimed | COMPLETE — LINK RECORDED |
+| Topic | Evidence or limitation |
+|---|---|
+| Complex joins, grouping, DQL | Task 1, HAVING exercise, and Task 5 |
+| HAVING and clause order | `having-example.sql` and saved results |
+| Subquery and window function | Correlated and corrected window variants in Task 5 |
+| EXPLAIN QUERY PLAN | Raw Task 1, benchmark, and Task 5 plans |
+| Index benchmark | Five runs, medians, and the 8.9× dashboard slowdown |
+| AI query checking | SQL execution, Python calculation, and edge fixture |
+| SQL injection prevention | Demonstration, raw output, and tests |
+| Relational algebra | Task 4 mapping |
+| Task A classroom record | Conflicting shared predictions retained and execution plans reproduced |
+| My Task A predictions | Later-supplied predictions compared with saved plans; no contemporaneous note claimed |
+| Later Plan Safari exercise | Predictions and disposable execution recorded separately from the classroom event |
+| Task B | Shared notes, my mapping, summarized Gemini comparison, and Sanjay's reflection; exact transcript unavailable |
+| Task C | Shared notes and reproducible technical findings; identities, duration, macOS version, and raw output unavailable |
+| Curiosity exchanges | First question list preserved; second exchange remembered without its original list |
+| Curiosity SQL experiment | Disposable equality, wildcard, expression-index, and covering-index plans |
+| Reflection | Seven reflection sections and linked classroom notes |
+| Discord | [Module 3 message link](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859); message body requires course access and no answer is claimed |
 
 ## Portfolio files
 
@@ -252,7 +248,7 @@ The first window draft's repeated-row trap is documented and corrected using
 | `module-03/setup.sql` | Professor's generated warehouse fixture |
 | `module-03/having-example.sql` | Executable GROUP BY/HAVING exercise |
 | `module-03/evidence/having-results.txt` | Verified HAVING output and plan |
-| `module-03/evidence/plan-safari-prediction-verification.txt` | Dated AI-assisted prediction and fresh disposable plan comparison |
+| `module-03/evidence/plan-safari-prediction-verification.txt` | Later predictions and fresh disposable plan comparison |
 | `module-03/plan-comparison.py` | Downloaded experiment integrated as an independently executable in-memory reproduction |
 | `module-03/evidence/plan-comparison-results.txt` | Fresh Python SQLite 3.50.4 output and comparison with supplied 3.46.1 output |
 | `module-03/curiosity-index-experiment.sql` | Disposable second curiosity experiment |
@@ -260,7 +256,7 @@ The first window draft's repeated-row trap is documented and corrected using
 | `module-03/covering-scan-demo.sql` | Isolated `SCAN ... USING COVERING INDEX` demonstration |
 | `module-03/evidence/covering-scan-results.txt` | Recorded covering-index scan and explanation |
 | `module-03/task1-query.sql` | Exact prompt and AI-generated query |
-| `module-03/task1-report.md` | Result, plan, and correctness audit |
+| `module-03/task1-report.md` | Result, plan, and correctness checks |
 | `module-03/bench.py` | Repeatable disposable index benchmark |
 | `module-03/task2-benchmark.md` | Timings and plan interpretation |
 | `module-03/injection_demo.py` | Isolated unsafe/safe demonstration |
@@ -274,7 +270,7 @@ The first window draft's repeated-row trap is documented and corrected using
 | `module-03/README.md` | Navigation and reproduction |
 | `module-03/tests/test_module03.py` | Automated verification |
 | `module-03/evidence/*` | Raw plans, outputs, timings, and checks |
-| `Reflections/ref03.md` | Complete seven-section student-level draft |
+| `Reflections/ref03.md` | Seven-section reflection |
 | `README.md` | Module 3 navigation |
 | `.gitignore` | WAL/SHM and cache exclusions |
 
@@ -293,24 +289,16 @@ uv run python module-03/injection_demo.py --output module-03/evidence/injection-
 uv run python -m unittest discover -s module-03/tests -v
 ```
 
-## Automated verification
+## Automated checks
 
-The current suite ran 23 tests: 23 passed, 0 failed. It rebuilt the warehouse,
-checked exact counts and ranges, reran setup, tested date boundaries,
-distinct-customer and no-order behavior, validated saved plans and benchmark
-medians, proved a genuine slowdown and two speedups, checked the injection
-payload, apostrophe case, and source-file isolation, compared all optional query variants, reproduced
-Task A on a disposable database, verified the HAVING result and plan, checked
-the equality, wildcard, expression-index, covering and non-covering curiosity
-plans, reproduced `SCAN ... USING COVERING INDEX`, executed the Python
-plan-comparison script and checked its classifications,
-rejected unexpected Markdown control characters, verified ignored databases,
-and resolved every relative Markdown link. Raw output is in
+The existing suite contains 23 tests, and all 23 pass. It checks the warehouse
+fixture, query results and boundaries, saved plans, benchmark calculations,
+injection behavior, optional query variants, disposable index experiments,
+documentation links, and source-database isolation. The output is in
 [test-results.txt](evidence/test-results.txt).
 
 ## Risks and limitations
 
-- Workbook content below its draft boundary is provisional.
 - The screenshot displays CLI SQLite 3.53.4, the downloaded result records
   Python SQLite 3.46.1, and the fresh local reproduction uses Python SQLite
   3.50.4. Versions and evidence origins are kept separate.

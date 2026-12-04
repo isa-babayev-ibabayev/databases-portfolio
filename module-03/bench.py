@@ -1,7 +1,7 @@
 """Reproducible Module 3 SQLite index benchmark.
 
 The benchmark copies warehouse.db into a disposable temporary database so the
-source fixture and any student work remain unchanged.
+source fixture and my existing work remain unchanged.
 """
 
 from __future__ import annotations
