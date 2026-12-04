@@ -25,11 +25,12 @@ B, and C.
 These sources support the technical implementation. I did not use every source
 during one classroom session; some were used later to check the explanations.
 
-## Classroom collaboration — Module 3
+## Pod Study — Module 3
 
 In class, I joined the pod with Sanjay Pachan Maheshwari, Sebastian Emmanuel
-Soon, and Myo Min Lin as a guest member. Jomarie was absent. We divided the work
-as follows:
+Soon, and Myo Min Lin as a guest member. Jomarie Chris Manuel was a member of
+the Module 3 group but was absent from the pod session documented here. We each
+investigated one workstream and then shared the main findings with the pod:
 
 | Student | Workstream |
 |---|---|
@@ -47,7 +48,7 @@ and [Sanjay's reflection](https://github.com/yajnas-crpto/databases_portfolio_sa
 These links support the group structure and shared exercises. Sanjay's
 individual code and benchmark results are not part of my own implementation.
 
-## 3. Workstream 1 — algebra ↔ SQL
+## 3. My contribution — algebra ↔ SQL
 
 | Algebra | SQL | Purpose |
 |---|---|---|
@@ -62,6 +63,12 @@ The complete city-revenue translation is in
 rows unless `DISTINCT` or grouping changes them, while classical relational
 algebra normally uses sets. That is why `COUNT(DISTINCT customer_id)` matters
 after Orders is joined to OrderLine.
+
+For the classroom query `SELECT * FROM maint_job WHERE technician = 'Beier'`,
+selection `σ` represents the `WHERE` condition. Projection `π` is unnecessary
+because `SELECT *` keeps all attributes, and no join `⋈` is needed because the
+query uses only one table. The full comparison with the LLM translation is
+preserved under [Task B](#9-task-b--algebra-check).
 
 ## 4. Workstream 2 — clause order and HAVING
 
@@ -126,7 +133,7 @@ SQL values must be bound with placeholders. The local payload returned all
 rows through the intentionally vulnerable string-built query and zero rows
 through the safe parameterized query. See [Task 3](task3-injection.md).
 
-## 7. Classroom Task A — reconciled group record
+## 7. Task A — Plan Safari: reconciled group record
 
 The supplied classroom screenshot is not published because it visibly contains
 another student's filesystem path. It shows Windows SQLite CLI 3.53.4 and
@@ -237,7 +244,7 @@ The query with `LIKE '%ei%'` still used SCAN because the pattern starts with a w
 This was additional technical practice. It does not recreate the exact
 prediction I made in the classroom.
 
-## 9. Classroom Task B — my algebra contribution
+## 9. Task B — Algebra Check
 
 My topic was relational algebra ↔ SQL. I translated this query and shared the
 expression with the group:
@@ -263,6 +270,20 @@ I also participated in our exchange with a neighboring pod. We compared SQLite
 execution plans on Windows and macOS and recorded matching plan
 classifications. The known Windows screenshot shows SQLite CLI 3.53.4. We did
 not record the macOS SQLite version, so it is not listed here.
+
+### SQLite version check
+
+A [preserved Module 3 note from Jomarie](https://github.com/jmanuel08/database-jomportfolio/blob/a428f463770aa2f49fdcd2bf9abdef0fdc0c9256/Module03/sql-notes.md#L352-L376)
+records:
+
+```text
+SQLite 3.51.0
+```
+
+Jomarie's same note states that she completed that activity individually and
+could not compare plans with a neighboring pod. I therefore attribute 3.51.0
+only to her preserved Module 3 record. It is not evidence that the neighboring
+pod or the macOS environment used SQLite 3.51.0.
 
 One surprising result for our pod was that a function-wrapped predicate such as
 `UPPER(technician)` still scanned when only an ordinary column index existed.
@@ -295,6 +316,20 @@ The SCAN/SEARCH classifications agree, but these are not three measurements of
 one identical database environment. The two Python runs are controlled local
 reproductions, not replacements for the neighboring pod's macOS version or raw
 plan.
+
+### What I learned from the pod discussion
+
+The main lesson was that query optimization is not simply a rule to "add an
+index." The actual plan must be checked. An equality condition can benefit from
+an appropriate index, while a leading wildcard or a function wrapped around an
+indexed column can still cause a scan. A covering index can avoid table lookups
+only when it contains every value required by the query. SQLite versions and
+query structure can influence the chosen plan, so `EXPLAIN QUERY PLAN` is more
+reliable than guessing whether an index should work.
+
+This section was consolidated after the class using my Module 3 work and the
+preserved pod notes. It records the documented activity without reconstructing
+missing transcripts, participants, timings, versions, or raw output.
 
 ## 11. Independently reproduced technical checks
 
