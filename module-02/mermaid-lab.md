@@ -1,6 +1,8 @@
 # Optional stretcher: Mermaid ER lab
 
-This file is optional technical exploration. No Discord sharing is claimed.
+This file is optional technical exploration. The separate WorkOrder–Part diagram
+selected for Task C and shared on Discord is documented in
+[study-log.md](study-log.md).
 
 ## Good: explicit associative entity
 

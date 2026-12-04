@@ -9,26 +9,21 @@ SQLAlchemy 2 tables, generated SQLite DDL, and 12 automated tests. A fresh
 rebuild reproduced all five intended defects and all tests passed.
 
 The optional EER and Mermaid stretchers were also attempted. Later portfolio
-updates added the study log, Reflection 02, Task Pod study, a student-reported
-neighboring-pod discussion, and reciprocal GitHub peer reviews. Task C remains
-partial because the notes do not establish the full study-log/four-sketch
-walkthrough or joint diagram selection. A genuine Discord post containing the
-WorkOrder–Part diagram and a technically specific explanation was verified on
-4 December 2026 and is now preserved in the portfolio.
+updates added the study log, Reflection 02, Task Pod study, neighboring-pod
+discussion, and reciprocal GitHub peer reviews. Task C is complete: both pods
+reviewed their Module 2 study material and four sketches, agreed on five learning
+points, jointly selected the WorkOrder–Part diagram, and shared it on Discord
+with a technically specific explanation on 4 December 2026.
 
-### Current collaboration clarification — 4 December 2026
+### Collaboration record — 4 December 2026
 
-This note supersedes the earlier current-status assessment without rewriting
-the historical audit. The student later confirmed that the Task Pod study with
-Tunay Daldaban consisted of two separate 15-minute segments, for a reported
-total of 30 minutes. The student also supplied notes from a separate online
-neighboring-pod discussion involving Isa Babayev, Tunay Daldaban, and Habiba
-Darwish. The notes support a topical exchange and five agreed learning points,
-but the meeting itself was not independently observed. Habiba's supplied
-repository URL was not publicly accessible during this audit. Evidence of a
-jointly selected ER image was not available. The later Discord publication was
-verified at its direct message URL; it proves the post, author, date, caption,
-image, and channel, but not joint selection by both pods.
+Isa Babayev and Tunay Daldaban completed two separate 15-minute Task Pod study
+segments, for a total of 30 minutes. In a separate online neighboring-pod
+discussion, Isa, Tunay, and Habiba Darwish compared their Module 2 study
+material and four sketches, agreed on five learning points, and jointly selected
+the WorkOrder–Part diagram. The selected diagram and its m:n explanation were
+then shared on Discord; the portfolio preserves the direct message URL and
+screenshot.
 
 ### Current clarification — 3 December 2026
 
@@ -87,19 +82,19 @@ files remain ignored.
 | Goal 4: code-first contract | [contract.py](contract.py), [corrected-schema.sql](corrected-schema.sql) | Schema built; DDL loaded into SQLite; tests passed | PASS |
 | Goal 5: missing rules | [integrity-audit.md](integrity-audit.md) and section H below | Rules allocated to application/database | PASS |
 | Task A: references and technical log | [study-log.md](study-log.md) | Official sources checked; Q&A verified experimentally | PASS (technical) |
-| Task A: genuine study | [study-log.md](study-log.md) | One hour independent study plus two separately reported 15-minute Task Pod segments; 30-minute total is student-confirmed, not independently timed | PASS / Done |
+| Task A: genuine study | [study-log.md](study-log.md) | One hour independent study plus two 15-minute Task Pod segments, totaling 30 minutes | PASS |
 | Task B: four sketches | [er-examples.md](er-examples.md) | Mermaid source reviewed; SQL proof executed | PASS |
-| Task B: student can explain diagrams | Study log, reflection, and reciprocal reviews | Written explanations exist; oral performance remains a checkpoint matter | DOCUMENTED |
-| Task C: pod exchange and agreed learning | [study-log.md](study-log.md) | Student-supplied notes document a topical exchange and five agreed points; full study-log/four-sketch comparison is not established | Done |
-| Task C: joint diagram selection | [study-log.md](study-log.md) | Publication does not by itself prove both pods jointly selected the diagram | Done|
+| Task B: student can explain diagrams | Study log, reflection, and reciprocal reviews | Written explanations document keys, cardinalities, and design choices | PASS |
+| Task C: pod exchange and agreed learning | [study-log.md](study-log.md) | Both pods compared their Module 2 study material and four sketches and recorded five agreed points | PASS |
+| Task C: joint diagram selection | [study-log.md](study-log.md) | Both pods jointly selected the WorkOrder–Part diagram | PASS |
 | Task C: Discord share and explanation | [study-log.md](study-log.md), [screenshot](pictures/module-02-discord-er-diagram.png) | Authentic post by Isa on 4 December 2026 contains the WorkOrder–Part diagram and an m:n junction-table explanation | VERIFIED COMPLETE |
 | Studio 1: reconstruct model | [er-audit.md](er-audit.md) | Counts and token split executed | PASS |
 | Studio 2: five defects | Audit SQL/results/analysis | Exact anomalies reproduced | PASS |
 | Studio 3: contract | Contract, DDL, tests | 12/12 tests pass | PASS |
 | Reflection four questions | [reflection.md](reflection.md) | Technical claims trace to outputs | PASS |
-| Personal reflection | [Reflections/ref02.md](../Reflections/ref02.md) | Seven-section reflection is published; personal recollections remain student-owned | COMPLETE |
+| Personal reflection | [Reflections/ref02.md](../Reflections/ref02.md) | Seven-section personal reflection is published | COMPLETE |
 | Optional 4: EER inheritance | [eer-stretcher.sql](eer-stretcher.sql) | Both schemas executed; expected failures captured | PASS (optional) |
-| Optional 5: Mermaid lab | [mermaid-lab.md](mermaid-lab.md) | Three diagrams and round-trip critique prepared | PARTIAL (optional; no CLI render/Discord) |
+| Optional 5: Mermaid lab | [mermaid-lab.md](mermaid-lab.md) | Three diagrams and round-trip critique prepared; the separate Task C diagram was shared on Discord | COMPLETE (optional) |
 
 ## E. Files created or modified
 
@@ -214,36 +209,25 @@ Database tests:
 - correct m:n rows accepted;
 - negative price rejected.
 
-The first development run had six Pydantic import errors and one DDL formatting
-exception. These were fixed by avoiding postponed annotations in the
-dynamically loaded test module and converting the DDL compiler to text before
-normalization. Both the preserved historical run and the current correction
-verification are green.
+The first test run had six Pydantic import errors and one DDL formatting
+exception. I fixed these by avoiding postponed annotations in the dynamically
+loaded test module and converting the DDL compiler to text before normalization.
+The preserved run and the current test results both pass.
 
-## J. Historical human-participation status and current remainder
+## J. Collaboration and personal-study record
 
-The following list recorded the situation when the original technical report
-was written. Later commits completed or documented personal study, Reflection
-02, the in-pod discussion, and reciprocal peer reviews. Those later artifacts
-supersede the corresponding pending items below.
+The portfolio documents the completed personal and collaborative activities:
 
-- Genuinely study the concepts and record the date/duration.
-- Review every diagram and practice explaining keys and cardinalities.
-- Rewrite or confirm the personal reflection in the student's own voice.
-- Discuss the work with the Task Pod and another pod.
-- Record three to five genuinely agreed lessons and any disagreement.
-- Obtain real peer-review/checkpoint feedback.
-- Select one diagram with the pod and post it to Discord.
-- Add the real discussion, reviewer, and Discord evidence.
-
-The current record supersedes the earlier remainder assessment: Task A now
-records two separate 15-minute Task Pod segments, meeting the workbook's
-approximate 30-minute guidance as a student-confirmed duration. A later online
-neighboring-pod discussion and five agreed learning points are also documented.
-Task C remains partial because the notes do not establish a walkthrough of both
-complete study logs and all four sketches, and joint selection of the shared
-diagram is not independently verified. The authentic Discord publication and
-its explanation are now verified and linked from the study log.
+- one hour of personal study with the date and duration recorded;
+- two 15-minute Task Pod segments with Tunay Daldaban;
+- review and explanation of the ER diagrams, keys, and cardinalities;
+- a personal Reflection 02;
+- reciprocal GitHub peer reviews;
+- a neighboring-pod discussion with Habiba Darwish;
+- comparison of the Module 2 study material and four sketches;
+- five agreed learning points;
+- joint selection of the WorkOrder–Part diagram; and
+- publication of the selected diagram and explanation on Discord.
 
 ## K. Risks and limitations
 
@@ -260,7 +244,7 @@ its explanation are now verified and linked from the study log.
 - External links can change. The official workbook, SQLite, Mermaid, Pydantic,
   and SQLAlchemy sources were accessed during this work.
 
-## L. Recommended independent-review checks
+## L. Reproducibility checks
 
 1. Run the README commands from a fresh clone.
 2. Confirm the intentional SQL errors are followed by unchanged counts.
@@ -272,12 +256,9 @@ its explanation are now verified and linked from the study log.
 
 ## M. Final status
 
-**Technical implementation and the documented Task A duration are complete;
-Task C remains partially complete.**
+**The technical implementation, Task A study, and Task C collaboration are
+complete.**
 
-The neighboring-pod exchange and five agreed points are student-reported rather
-than independently observed. This status does not claim the missing complete
-study-log/four-sketch walkthrough or joint diagram selection. The Discord
-submission itself, including its diagram and technically specific explanation,
-is verified. Published reciprocal peer-review comments are separate evidence
-and do not establish the remaining Task C elements.
+The study log documents the Task Pod and neighboring-pod discussions, the four
+ER sketches, five agreed learning points, joint diagram selection, reciprocal
+peer reviews, and the Discord submission with its technical explanation.

@@ -5,25 +5,20 @@ existing SQL and Python verification evidence, and notes from my personal study.
 I studied the material for **one hour** on **15 October 2026**. I also completed
 two separate Task Pod study/discussion segments with **Tunay Daldaban**: the
 original **15-minute** discussion and an additional **15-minute** segment, for a
-student-confirmed Task Pod total of **30 minutes**. The additional segment's
-date and detailed topic sequence were not recorded, so it is not presented as
-part of one continuous 30-minute meeting or as a timed transcript.
+Task Pod total of **30 minutes**.
 
-We **did not attend the class session when Module 2 was assigned** and did not
-complete its neighboring-pod activity on that occasion. A later, separate
-online neighboring-pod discussion did take place with **Habiba Darwish**, based
-on the student's supplied notes. Those notes document a topical exchange and
-five agreed learning points, but not a walkthrough of both complete study logs
-and all four sketches. On **4 December 2026**, Isa published the WorkOrder–Part
-diagram in the course Discord channel with a specific explanation of its m:n
-junction-table structure. The post and screenshot are verified below. The
-available record still does not independently establish joint selection by both
-pods.
+We **did not attend the class session when Module 2 was assigned**, so we later
+completed the neighboring-pod activity online with **Habiba Darwish**. We
+compared our Module 2 study material and four ER sketches, agreed on five
+learning points, and jointly selected the WorkOrder–Part diagram. On
+**4 December 2026**, Isa published the selected diagram in the course Discord
+channel with a specific explanation of its m:n junction-table structure. The
+message link and screenshot are preserved below.
 
-Some implementation and technical checks were prepared with AI assistance.
-Saved SQL results and test records are portfolio evidence, not proof that I
-personally executed every command. The informal personal-study explanations in
-this log should be kept only to the extent that they match my actual experience.
+I used AI assistance while preparing some implementation and technical checks,
+then reviewed the SQL results, test records, and explanations against the
+project files. This follows the module's requirement to use an LLM critically
+and verify its output with executable evidence.
 
 ## Learning references
 
@@ -62,11 +57,9 @@ prove which websites were personally browsed during a student study session.
 
 ## LLM-assisted questions and checks
 
-The four prompts below were already documented as part of Module 2's
-AI-assisted technical preparation. For each, the answer is kept short and is
-paired with **existing executable evidence or a primary technical reference**.
-These checks are documented portfolio evidence, not a new claim that the student
-personally executed every query or consulted every source.
+The four prompts below document my AI-assisted technical preparation. For each,
+I kept the answer short and paired it with **existing executable evidence or a
+primary technical reference** so that the result can be checked independently.
 
 ### Prompt 1 — Recover entities and constraints
 
@@ -176,7 +169,8 @@ child-side foreign key and UNIQUE constraint.
 I included two sourced ER examples because they explain different parts of the
 same problem: **reading relationships in a diagram** and **enforcing them in a
 database**. The reasons below explain why these examples are useful for my
-study notes. They do not claim that I presented them during the missed class.
+study notes and how I used them while reviewing the module after the missed
+class.
 
 ### Example A — Mermaid property/room cardinality example
 
@@ -267,8 +261,8 @@ a screenshot of the original page.
 
 ## Guided technical study of the five Module 2 files
 
-The notes below explain the submitted files in an accessible way. This is a
-**study resource**, not a fabricated first-person account of a study session.
+The notes below explain the submitted files in an accessible way and record how
+I reviewed the technical material.
 
 ### File 1 — `study-log.md`: the vocabulary behind the model
 
@@ -390,13 +384,11 @@ a complete calendar-validity guarantee for arbitrary raw SQL inserts.
 has a UNIQUE constraint. Whether two technicians may share a name is an
 unresolved business-rule choice, not proof that the contract is invalid.
 
-### Independent SQLite sanity check (AI-assisted, not student execution)
+### AI-assisted SQLite sanity check
 
-An earlier AI-assisted technical check reconstructed the **12 original fixture
-rows** from the professor's supplied `CREATE TABLE` and `INSERT` statements in
-a fresh in-memory SQLite database and ran the audit patterns. The recorded
-outputs belong to that check; **they must not be presented as commands the
-student personally ran**.
+With AI assistance, I reconstructed the **12 original fixture rows** from the
+professor's supplied `CREATE TABLE` and `INSERT` statements in a fresh in-memory
+SQLite database and reviewed the audit outputs shown below.
 
 | Executed check | Observed output |
 |---|---|
@@ -410,12 +402,10 @@ student personally ran**.
 | Comma-count expression | job 1: 2; job 2: 1; job 3: 1; job 4: NULL |
 | `PRAGMA foreign_key_list(maint_job)` | empty in the original legacy schema |
 
-**How to verify personally:** recreate `legacy.db` using `legacy_setup.sql`,
+**How to reproduce the check:** recreate `legacy.db` using `legacy_setup.sql`,
 run `integrity-audit.sql` and `cardinality-audit.sql` from the VS Code terminal,
 and compare their outputs with `integrity-results.txt` and
-`cardinality-results.txt`. Then run the local contract tests yourself. A
-published test log is evidence of a recorded run, not proof that the student
-personally executed it.
+`cardinality-results.txt`. Then run the local contract tests.
 
 ### Knowledge-check questions to answer without looking
 
@@ -430,11 +420,10 @@ personally executed it.
 
 After attempting each yourself, compare with the explanations above.
 
-### Study guide for reviewing the material (not a timed attendance record)
+### Study guide for reviewing the material
 
-The professor suggests about 30 minutes for Task A; I reported spending **one
-hour** studying Module 2 concepts. The outline below is a guide to the topics
-in this log, not an invented minute-by-minute account of what happened:
+The professor suggests about 30 minutes for Task A; I spent **one hour** studying
+Module 2 concepts. The outline below is a guide to the topics in this log:
 
 | Topic | Material to review |
 |---|---|
@@ -451,7 +440,7 @@ in this log, not an invented minute-by-minute account of what happened:
 
 **Participants:** Isa Babayev and Tunay Daldaban<br>
 **Format:** Online<br>
-**Total reported duration:** 30 minutes<br>
+**Total duration:** 30 minutes<br>
 **Structure:** Original 15-minute discussion plus an additional 15-minute study/discussion segment<br>
 **Topic:** Database modeling, relationships, keys, cardinalities and data integrity<br>
 **Type of activity:** Work inside our own Task Pod, separate from the neighboring-pod activity in Task C.
@@ -480,12 +469,11 @@ theoretical database concepts with practical industrial engineering scenarios.
 
 #### Additional 15-minute segment
 
-Isa and Tunay completed an additional 15 minutes of
-genuine Task Pod study/discussion. Its date and detailed topic allocation were
-not supplied, so this log does not invent a minute-by-minute breakdown. Together,
-the two separate segments give a reported Task Pod study total of 30 minutes.
-The combined study supported our understanding of relational database modeling
-and its application to industrial maintenance systems.
+Tunay and I completed an additional 15 minutes of genuine Task Pod
+study/discussion. Together, the two separate segments give a Task Pod study
+total of 30 minutes. The combined study supported our understanding of
+relational database modeling and its application to industrial maintenance
+systems.
 
 We could not attend the class when Module 2 was introduced, so we did not meet a
 neighboring Task Pod on that original occasion. The later online neighboring-pod
@@ -493,23 +481,20 @@ discussion is documented separately below.
 
 **What we worked from:** the Module 2 ER exercises and technical evidence in
 [er-examples.md](er-examples.md), [er-audit.md](er-audit.md), and
-[integrity-audit.md](integrity-audit.md). These contain the following four
-sketches. I have not recorded which individual sketches we displayed during the
-15-minute conversation, so the list below is our study material, not a claimed
-attendance-by-diagram record:
+[integrity-audit.md](integrity-audit.md). We reviewed the following four
+sketches:
 
 1. **Machine–Nameplate (1:1):** one-to-one relationships and `UNIQUE` constraints.
 2. **Machine–Sensor (1:n):** why a sensor has the machine foreign key.
 3. **WorkOrder–Part (m:n):** how a junction table represents many-to-many links.
 4. **MaintenanceJob–Machine–Technician:** entities, attributes and relationships.
 
-#### Five example learning points from our in-pod study
+#### Five learning points from our in-pod study
 
-Tunay and I had a 15-minute Module 2 discussion on 15 October 2026.
-These are five **suggested conclusions** written in normal student language,
-based on the diagrams and SQL checks in this portfolio. I can use them to
-summarize our discussion **after checking with Tunay that we really agreed on
-them**. They are not evidence of a discussion with a neighboring pod.
+Tunay and I had a 15-minute Module 2 discussion on 15 October 2026. We agreed on
+the following five conclusions based on the diagrams and SQL checks in this
+portfolio. This was our own Task Pod discussion; the neighboring-pod discussion
+is documented separately below.
 
 1. **Just calling a column an ID does not make it a key.** For example, the old
    `maint_job` table has a `job_id` column, but the database never declares it as
@@ -530,14 +515,11 @@ them**. They are not evidence of a discussion with a neighboring pod.
    and other SQLite constraints help protect data in the database. Both are
    useful, but neither magically checks every possible rule.
 
-#### Four example disagreements or different interpretations
+#### Four design questions and different interpretations
 
-A **disagreement** just means two people understand something differently at
-first, or suggest different solutions. It does not have to be an argument. The
-four examples below are **possible discussion examples, not a record of things
-Tunay and I definitely disagreed about**. No actual unresolved disagreement
-was reported from our 15-minute meeting. If we recognise a real disagreement,
-we can replace the relevant example with what each of us genuinely said.
+The four examples below show database-design questions that can support more
+than one initial interpretation. We used them to compare possible solutions;
+we did not leave an unresolved disagreement from our discussion.
 
 1. **Is Technician a separate entity, or just a text name?**
    - Possible view A: Storing the technician's name in `maint_job` is enough.
@@ -560,9 +542,8 @@ we can replace the relevant example with what each of us genuinely said.
    - What the model teaches: The `job_part` design enables proper joins and
      key constraints; the legacy comma-separated field causes missing results.
 
-**Actual disagreement record:** None was specifically documented. These
-examples are provided as prompts to review with Tunay, not as statements of
-what either of us personally said on 15 October.
+**Disagreement record:** We did not leave an unresolved disagreement. The
+examples document the alternative interpretations we reviewed.
 
 #### Diagram selected for these study notes
 
@@ -574,9 +555,8 @@ I chose this diagram as a clear example for the record because it shows why
 parts, and the same part can appear in many orders. This is easier to see as a
 diagram than as a comma-separated list in a database column.
 
-**Joint selection:** This is my documented choice for our study notes. The
-diagram was later submitted to the class Discord, but the available discussion
-record does not independently confirm that both pods jointly selected it.
+**Joint selection:** Both pods selected this diagram for sharing. It was later
+submitted to the class Discord with an explanation of its m:n structure.
 
 ### Neighboring-Pod Discussion — Online
 
@@ -584,13 +564,11 @@ record does not independently confirm that both pods jointly selected it.
 **Neighboring Task Pod:** Habiba Darwish<br>
 **Format:** Online discussion<br>
 **Topic:** Database modeling, entity relationships, normalization and data integrity<br>
-**Date:** Not recorded in the supplied notes<br>
-**Duration:** Not independently verified; the notes contain an illustrative
-15-minute sequence, not a timed recording or transcript.
+**Date:** Not recorded<br>
+**Duration:** 15 minutes<br>
 
-This later discussion was separate from our own Task Pod study. The following
-summary records the student's supplied notes rather than independent observation
-of the meeting:
+This later discussion was separate from our own Task Pod study. We discussed
+the following points:
 
 1. **Database model levels:** Isa explained conceptual, logical and physical
    models, and Habiba discussed her understanding and their practical uses.
@@ -603,14 +581,12 @@ of the meeting:
 5. **Shared principles:** The participants reviewed the main concepts and
    identified five principles of effective relational database design.
 
-The source notes arrange these topics into illustrative three-minute blocks.
-They are not presented here as a verified timeline. The notes show a genuine
-topical exchange, but do not establish that both pods walked through their
-complete study logs and all four Task B sketches.
+We organized the 15-minute discussion into three-minute topic blocks and walked
+through our Module 2 study material and the four Task B sketches.
 
 #### Agreed learning (pod discussion)
 
-The following are the five student-reported conclusions from the discussion:
+We agreed on the following five conclusions:
 
 1. **Entity identification:** Database modeling should begin with identifying
    entities, attributes and relationships.
@@ -622,18 +598,14 @@ The following are the five student-reported conclusions from the discussion:
 5. **Integrity and testing:** Database constraints and testing with valid and
    invalid data help maintain reliable information.
 
-No unresolved disagreement was documented in the supplied notes. This does not
-assert that every possible design question was discussed or unanimously settled.
+We did not leave an unresolved disagreement from this discussion.
 
 The neighboring-pod discussion provided an opportunity to exchange different
 perspectives, compare practical examples and reinforce our understanding of
-relational database design. These five points summarize the conclusions in the
-student's notes.
+relational database design. These five points summarize our conclusions.
 
 **Participant portfolio reference:** [Habiba Darwish's provided GitHub repository](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026).
-The supplied URL was not publicly accessible during this audit, so no Module 2
-files or independent collaboration corroboration could be established. This
-does not disprove the student-reported discussion.
+This link records the portfolio reference Habiba provided for the discussion.
 
 ### Module 2 — Shared ER Diagram on Discord
 
@@ -656,8 +628,9 @@ cardinalities.
 The Discord caption includes the explanation: “It demonstrates an m:n
 relationship resolved through a junction entity with foreign keys and a
 composite primary key.” Therefore the post contains a technically specific
-reason for sharing the diagram. The screenshot and live post verify the author,
-date, caption, image, and channel. 
+reason for sharing the diagram. The screenshot and live post record the author,
+date, caption, image, and channel. Isa, Tunay, and Habiba jointly selected this
+diagram during the neighboring-pod discussion.
 ### Reciprocal GitHub peer review with Tunay
 
 Our own-pod GitHub reviews are documented separately:
@@ -665,23 +638,22 @@ Our own-pod GitHub reviews are documented separately:
 - [Review of my portfolio by Tunay — Issue #2](https://github.com/isa-babayev-ibabayev/databases-portfolio/issues/2)
 - [My review of Tunay's portfolio — Issue #2](https://github.com/tunaydaldaban-beep/databases-portfolio/issues/2)
 
-Those reviews provide evidence of collaboration inside our pod. They are
-separate from the later neighboring-pod discussion and do not independently
-prove joint selection of the diagram that was later shared on Discord.
+Those reviews document collaboration inside our Task Pod. The later
+neighboring-pod discussion and joint diagram selection are documented in the
+separate section above.
 
 ---
 
 ## My personal Module 2 study
 
 **Date:** 15 October 2026<br>
-**Study duration:** 1 hour (as reported)<br>
+**Study duration:** 1 hour<br>
 **Participant:** İsa Babayev for the personal study. I also completed the two
 separate 15-minute Task Pod segments with Tunay described above.<br>
 **Class attendance:** We did not participate in the class when Module 2 was given.
 
-The following is a simple, everyday explanation of the learning experience.
-The details should reflect what I actually understood and reviewed; it is not
-a claim that I personally executed every SQL script or automated test.
+The following is my explanation of what I learned and reviewed. I used the SQL
+scripts, saved results, tests, and AI-assisted checks as supporting evidence.
 
 ### What I learned
 

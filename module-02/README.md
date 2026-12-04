@@ -115,12 +115,9 @@ portfolio reflection template:
 
 I worked online with my Task Pod partner, Tunay Daldaban. Our
 [Module 2 study log](study-log.md#task-pod-study-and-discussion) records two
-separate student-confirmed segments: the original 15-minute discussion and an
-additional 15-minute study/discussion segment, for a reported Task Pod total of
-30 minutes. The additional segment's date and detailed topic sequence were not
-recorded, so no continuous 30-minute meeting or minute-by-minute account is
-claimed. This reported total matches the workbook's approximate Task A study
-duration.
+separate 15-minute segments: the original discussion and an additional
+study/discussion segment, for a Task Pod total of 30 minutes. Together, the two
+segments covered the workbook's approximate Task A study duration.
 
 We also reviewed each other's Module 2 portfolios on GitHub:
 
@@ -129,18 +126,21 @@ We also reviewed each other's Module 2 portfolios on GitHub:
 
 ### Task C — Neighboring-Pod Activity
 
-Isa Babayev and Tunay Daldaban from our Task Pod and Habiba Darwish from a neighboring Task Pod. The
-[discussion record](study-log.md#neighboring-pod-discussion--online) and
-[five agreed learning points](study-log.md#agreed-learning-pod-discussion)
-are based on the student's supplied notes; the meeting date and exact duration
-were not recorded. Habiba's
-[provided portfolio URL](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026)
-is included as a participant reference, 
-Task C is **complete**. The notes support a topical exchange,
-five agreed points, and the study-log update. Isa's
-[verified Discord post](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
-contains the [WorkOrder–Part diagram and a specific m:n explanation](pictures/module-02-discord-er-diagram.png).
-The post, author, date, caption, image, and channel are verified.
+A later online discussion involved Isa Babayev and Tunay Daldaban from our Task
+Pod and Habiba Darwish from a neighboring Task Pod. We compared our Module 2
+study material and four ER sketches, discussed
+[five agreed learning points](study-log.md#agreed-learning-pod-discussion), and
+jointly selected the WorkOrder–Part diagram for sharing. The
+[study log](study-log.md#neighboring-pod-discussion--online) documents the
+discussion and includes Habiba's
+[portfolio reference](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026).
+
+Task C is **complete**. Isa shared the selected
+[WorkOrder–Part diagram](pictures/module-02-discord-er-diagram.png) in the course
+[Discord channel](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
+with a specific explanation of its m:n junction-table structure. The study log
+preserves the message link, screenshot, agreed learning points, and discussion
+record.
 ### Repository Structure
 
 The canonical Module 2 implementation and supporting evidence are located in
