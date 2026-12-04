@@ -9,9 +9,22 @@ SQLAlchemy 2 tables, generated SQLite DDL, and 12 automated tests. A fresh
 rebuild reproduced all five intended defects and all tests passed.
 
 The optional EER and Mermaid stretchers were also attempted. Later portfolio
-updates added the study log, Reflection 02, an in-pod discussion record, and
-reciprocal GitHub peer reviews. The neighboring-pod exchange and Discord post
-required by Task C have not occurred and are not claimed as complete.
+updates added the study log, Reflection 02, Task Pod study, a student-reported
+neighboring-pod discussion, and reciprocal GitHub peer reviews. Task C remains
+partial because the notes do not establish the full study-log/four-sketch
+walkthrough, and no jointly selected image or Discord post was verified.
+
+### Current collaboration clarification — 4 December 2026
+
+This note supersedes the earlier current-status assessment without rewriting
+the historical audit. The student later confirmed that the Task Pod study with
+Tunay Daldaban consisted of two separate 15-minute segments, for a reported
+total of 30 minutes. The student also supplied notes from a separate online
+neighboring-pod discussion involving Isa Babayev, Tunay Daldaban, and Habiba
+Darwish. The notes support a topical exchange and five agreed learning points,
+but the meeting itself was not independently observed. Habiba's supplied
+repository URL was not publicly accessible during this audit. Evidence of a
+jointly selected ER image and its Discord publication was not available.
 
 ### Current clarification — 3 December 2026
 
@@ -70,11 +83,11 @@ files remain ignored.
 | Goal 4: code-first contract | [contract.py](contract.py), [corrected-schema.sql](corrected-schema.sql) | Schema built; DDL loaded into SQLite; tests passed | PASS |
 | Goal 5: missing rules | [integrity-audit.md](integrity-audit.md) and section H below | Rules allocated to application/database | PASS |
 | Task A: references and technical log | [study-log.md](study-log.md) | Official sources checked; Q&A verified experimentally | PASS (technical) |
-| Task A: genuine study | [study-log.md](study-log.md) | One hour independent study and a reported 15-minute pod discussion; instructor decides whether this satisfies the approximate duration | PARTIAL / HUMAN CONFIRMATION |
+| Task A: genuine study | [study-log.md](study-log.md) | One hour independent study plus two separately reported 15-minute Task Pod segments; 30-minute total is student-confirmed, not independently timed | PASS / HUMAN CLAIM |
 | Task B: four sketches | [er-examples.md](er-examples.md) | Mermaid source reviewed; SQL proof executed | PASS |
 | Task B: student can explain diagrams | Study log, reflection, and reciprocal reviews | Written explanations exist; oral performance remains a checkpoint matter | DOCUMENTED |
-| Task C: pod exchange and agreed learning | Pending section in [study-log.md](study-log.md) | No meeting evidence supplied | PENDING |
-| Task C: Discord share | Suggested caption only | Nothing posted | PENDING |
+| Task C: pod exchange and agreed learning | [study-log.md](study-log.md) | Student-supplied notes document a topical exchange and five agreed points; full study-log/four-sketch comparison is not established | PARTIAL / HUMAN CLAIM |
+| Task C: Discord share | [study-log.md](study-log.md) | No jointly selected image or authentic Discord post was verified | PENDING |
 | Studio 1: reconstruct model | [er-audit.md](er-audit.md) | Counts and token split executed | PASS |
 | Studio 2: five defects | Audit SQL/results/analysis | Exact anomalies reproduced | PASS |
 | Studio 3: contract | Contract, DDL, tests | 12/12 tests pass | PASS |
@@ -100,7 +113,7 @@ files remain ignored.
 | `corrected-schema.sql` | Generated corrected SQLite DDL |
 | `tests/test_contract.py` | Isolated application and DB tests |
 | `test-results.txt` | Original 11-test run plus the later 12-test correction verification |
-| `study-log.md` | References, questions, AI checks, diagrams, reported in-pod study, and the honest Task C limitation |
+| `study-log.md` | References, questions, AI checks, diagrams, Task Pod study, neighboring-pod notes, and the remaining Task C limitations |
 | `reflection.md` | Completed seven-section Module 2 reflection |
 | `eer-stretcher.sql`, `eer-stretcher-results.txt` | Optional inheritance comparison |
 | `mermaid-lab.md` | Optional diagram collection and round trip |
@@ -218,11 +231,13 @@ supersede the corresponding pending items below.
 - Select one diagram with the pod and post it to Discord.
 - Add the real discussion, reviewer, and Discord evidence.
 
-The remaining mandatory gap is Task C: a genuine neighboring-pod exchange,
-jointly agreed learning, joint diagram selection, and the Discord post. Task A
-records a 15-minute in-pod discussion plus about one hour of independent study;
-whether that satisfies the workbook's approximate 30-minute pod-study guidance
-is for the instructor to decide. No additional meeting is claimed.
+The current record supersedes the earlier remainder assessment: Task A now
+records two separate 15-minute Task Pod segments, meeting the workbook's
+approximate 30-minute guidance as a student-confirmed duration. A later online
+neighboring-pod discussion and five agreed learning points are also documented.
+Task C remains partial because the notes do not establish a walkthrough of both
+complete study logs and all four sketches, and no jointly selected diagram or
+authentic Discord publication was verified.
 
 ## K. Risks and limitations
 
@@ -251,10 +266,11 @@ is for the instructor to decide. No additional meeting is claimed.
 
 ## M. Final status
 
-**Technical implementation complete; Task C and the Task A duration decision
-remain human/instructor matters.**
+**Technical implementation and the documented Task A duration are complete;
+Task C remains partially complete.**
 
-This status does not claim the missing neighboring-pod exchange, joint diagram
-selection, Discord submission, or instructor acceptance of the recorded Task A
-duration. Published reciprocal peer-review comments are separate verified
-evidence and do not replace Task C.
+The neighboring-pod exchange and five agreed points are student-reported rather
+than independently observed. This status does not claim the missing complete
+study-log/four-sketch walkthrough, joint diagram selection, or Discord
+submission. Published reciprocal peer-review comments are separate verified
+evidence and do not replace those Task C requirements.

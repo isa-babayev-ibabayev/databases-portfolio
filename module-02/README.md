@@ -112,16 +112,14 @@ portfolio reflection template:
 
 ### Task Pod Collaboration
 
-I worked with my Task Pod partner, Tunay Daldaban.
-
-Our Module 2 study log documents our reported 15-minute discussion on
-15 October 2026.
-
-The workbook describes Task A as approximately 30 minutes of pod study. The
-portfolio also records about one hour of independent study, but it does not
-invent an additional pod meeting. Whether the existing study and online
-collaboration satisfy that approximate duration remains the instructor's
-decision.
+I worked online with my Task Pod partner, Tunay Daldaban. Our
+[Module 2 study log](study-log.md#task-pod-study-and-discussion) records two
+separate student-confirmed segments: the original 15-minute discussion and an
+additional 15-minute study/discussion segment, for a reported Task Pod total of
+30 minutes. The additional segment's date and detailed topic sequence were not
+recorded, so no continuous 30-minute meeting or minute-by-minute account is
+claimed. This reported total matches the workbook's approximate Task A study
+duration.
 
 We also reviewed each other's Module 2 portfolios on GitHub:
 
@@ -130,21 +128,20 @@ We also reviewed each other's Module 2 portfolios on GitHub:
 
 ### Task C — Neighboring-Pod Activity
 
-Unfortunately, we did not have a chance to discuss our ER diagrams or exchange
-our work with another Task Pod because we did not attend the class session
-when Module 2 was assigned.
+A later online discussion involved Isa Babayev and Tunay Daldaban from our Task
+Pod and Habiba Darwish from a neighboring Task Pod. The
+[discussion record and five agreed learning points](study-log.md#neighboring-pod-discussion--online)
+are based on the student's supplied notes; the meeting date and exact duration
+were not recorded. Habiba's
+[provided portfolio URL](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026)
+is included as a participant reference, but it was not publicly accessible
+during this audit and does not independently corroborate the meeting.
 
-Instead, Tunay and I studied the material separately and had our own
-15-minute discussion.
-
-We had not joined the course Discord at that time, so we did not share an
-ER diagram there.
-
-This situation is documented in the study log. We do not present the
-neighboring-pod discussion or Discord sharing as completed activities.
-This limitation applies specifically to the Module 2 ER Task C. The student's
-later Module 3 SQL query-plan discussion with students from another group is a
-separate activity and does not complete the missing Module 2 exchange.
+Task C remains **partially complete**. The notes support a topical exchange,
+five agreed points, and the study-log update, but do not establish that both
+pods walked through their complete study logs and all four sketches. There is
+also no verified jointly selected ER image or Discord post. Those requirements
+are not claimed as complete.
 
 ### Repository Structure
 

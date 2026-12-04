@@ -2,21 +2,20 @@
 
 This log contains Module 2 research references, an ER modeling study guide,
 existing SQL and Python verification evidence, and notes from my personal study.
-I studied the material for **one hour** on **15 October 2026** and also discussed
-Module 2 with my Task Pod partner, **Tunay Daldaban**, for **15 minutes**.
-The one-hour study and the 15-minute discussion are recorded separately because
-the available information does not establish whether the discussion was included
-within that hour.
+I studied the material for **one hour** on **15 October 2026**. I also completed
+two separate Task Pod study/discussion segments with **Tunay Daldaban**: the
+original **15-minute** discussion and an additional **15-minute** segment, for a
+student-confirmed Task Pod total of **30 minutes**. The additional segment's
+date and detailed topic sequence were not recorded, so it is not presented as
+part of one continuous 30-minute meeting or as a timed transcript.
 
-We **did not attend the class session when Module 2 was assigned**. Therefore,
-we did **not** carry out the required discussion with a **neighboring Task Pod**.
-At that time we had **not yet joined the class Discord**, so we did not share a
-Module 2 diagram there. Our own-pod discussion and reciprocal GitHub reviews are
-recorded honestly; they are not presented as a completed neighboring-pod activity.
-This statement is limited to the Module 2 ER task. I later participated in a
-separate Module 3 SQL query-plan discussion with students from another group;
-that later activity is not evidence that Module 2 Task C or its Discord step
-was completed.
+We **did not attend the class session when Module 2 was assigned** and did not
+complete its neighboring-pod activity on that occasion. A later, separate
+online neighboring-pod discussion did take place with **Habiba Darwish**, based
+on the student's supplied notes. Those notes document a topical exchange and
+five agreed learning points, but not a walkthrough of both complete study logs
+and all four sketches. No jointly selected ER image or Discord post has been
+verified, so those Task C elements remain outstanding.
 
 Some implementation and technical checks were prepared with AI assistance.
 Saved SQL results and test records are portfolio evidence, not proof that I
@@ -445,13 +444,16 @@ in this log, not an invented minute-by-minute account of what happened:
 
 ## Agreed learning (pod discussion)
 
-### My Task Pod discussion — 15 October 2026
+### Task Pod Study and Discussion
 
-**Date:** 15 October 2026  
-**Duration:** 15 minutes  
 **Participants:** Isa Babayev and Tunay Daldaban<br>
-**Topic:** Database modelling, relationships and data integrity<br>
-**Type of activity:** Discussion inside our own Task Pod, **not** the neighboring-pod activity in Task C.
+**Format:** Online<br>
+**Total reported duration:** 30 minutes<br>
+**Structure:** Original 15-minute discussion plus an additional 15-minute study/discussion segment<br>
+**Topic:** Database modeling, relationships, keys, cardinalities and data integrity<br>
+**Type of activity:** Work inside our own Task Pod, separate from the neighboring-pod activity in Task C.
+
+#### First 15-minute discussion — 15 October 2026
 
 During our 15-minute pod discussion, we discussed the main concepts covered in
 Module 2 and their practical applications.
@@ -473,9 +475,18 @@ relationships and appropriate integrity constraints are essential for creating
 reliable and maintainable database systems. The discussion helped us connect
 theoretical database concepts with practical industrial engineering scenarios.
 
-We could not attend the class when Module 2 was introduced, so Tunay and I
-studied and discussed the material separately. We did not meet students from a
-neighboring Task Pod on that occasion.
+#### Additional 15-minute segment
+
+The student confirms that Isa and Tunay completed an additional 15 minutes of
+genuine Task Pod study/discussion. Its date and detailed topic allocation were
+not supplied, so this log does not invent a minute-by-minute breakdown. Together,
+the two separate segments give a reported Task Pod study total of 30 minutes.
+The combined study supported our understanding of relational database modeling
+and its application to industrial maintenance systems.
+
+We could not attend the class when Module 2 was introduced, so we did not meet a
+neighboring Task Pod on that original occasion. The later online neighboring-pod
+discussion is documented separately below.
 
 **What we worked from:** the Module 2 ER exercises and technical evidence in
 [er-examples.md](er-examples.md), [er-audit.md](er-audit.md), and
@@ -564,31 +575,67 @@ diagram than as a comma-separated list in a database column.
 agreement to select it together has not been confirmed, so I am not claiming
 that we jointly selected it or submitted it to the class.
 
-#### Task C — Why we could not exchange with a neighboring pod
+### Neighboring-Pod Discussion — Online
 
-Unfortunately, we did not have a chance to discuss our diagrams or exchange
-our work with another group because we did not attend the class session when
-Module 2 was assigned. Instead, Tunay and I studied the module separately and
-had our own 15-minute discussion on 15 October 2026.
+**Our Task Pod:** Isa Babayev and Tunay Daldaban<br>
+**Neighboring Task Pod:** Habiba Darwish<br>
+**Format:** Online discussion<br>
+**Topic:** Database modeling, entity relationships, normalization and data integrity<br>
+**Date:** Not recorded in the supplied notes<br>
+**Duration:** Not independently verified; the notes contain an illustrative
+15-minute sequence, not a timed recording or transcript.
 
-This was **a discussion inside our own Task Pod**, not the neighboring-pod
-exchange requested in Task C. Therefore, we cannot claim three to five points
-jointly agreed with a second pod, a diagram jointly selected by two pods, or
-feedback from another group.
+This later discussion was separate from our own Task Pod study. The following
+summary records the student's supplied notes rather than independent observation
+of the meeting:
 
-We had not yet joined the course Discord at that time, so **we did not post an
-ER diagram there**. There is no Discord image, message link, or screenshot to
-provide for Module 2.
+1. **Database model levels:** Isa explained conceptual, logical and physical
+   models, and Habiba discussed her understanding and their practical uses.
+2. **Primary and foreign keys:** Tunay used a university database example;
+   Habiba discussed linking students and courses through an enrollment table.
+3. **Relationship cardinalities:** Isa and Habiba compared one-to-one,
+   one-to-many and many-to-many relationships using practical examples.
+4. **Normalization and integrity:** Tunay discussed how normalization reduces
+   duplication, and Habiba explained the importance of integrity constraints.
+5. **Shared principles:** The participants reviewed the main concepts and
+   identified five principles of effective relational database design.
 
-For these reasons, the neighboring-pod and Discord parts of Task C remain
-**not completed**. We are documenting what actually happened instead of
-claiming that these classroom activities took place. If the professor wants us
-to complete Task C later, we can arrange a real exchange with another pod and
-record that activity under its real date.
+The source notes arrange these topics into illustrative three-minute blocks.
+They are not presented here as a verified timeline. The notes show a genuine
+topical exchange, but do not establish that both pods walked through their
+complete study logs and all four Task B sketches.
 
-This Module 2 limitation does not mean that I never interacted with another
-group in class: I later did so for Module 3 query-plan work. That separate
-Module 3 activity does not retrospectively complete this ER-diagram task.
+#### Five agreed learning points
+
+The following are the five student-reported conclusions from the discussion:
+
+1. **Entity identification:** Database modeling should begin with identifying
+   entities, attributes and relationships.
+2. **Keys and relationships:** Primary and foreign keys are essential for
+   identifying records and maintaining valid relationships between tables.
+3. **Junction tables:** Many-to-many relationships should be modeled using
+   junction tables.
+4. **Normalization:** Normalization helps reduce redundancy and inconsistencies.
+5. **Integrity and testing:** Database constraints and testing with valid and
+   invalid data help maintain reliable information.
+
+No unresolved disagreement was documented in the supplied notes. This does not
+assert that every possible design question was discussed or unanimously settled.
+
+The neighboring-pod discussion provided an opportunity to exchange different
+perspectives, compare practical examples and reinforce our understanding of
+relational database design. These five points summarize the conclusions in the
+student's notes.
+
+**Participant portfolio reference:** [Habiba Darwish's provided GitHub repository](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026).
+The supplied URL was not publicly accessible during this audit, so no Module 2
+files or independent collaboration corroboration could be established. This
+does not disprove the student-reported discussion.
+
+**Remaining Task C evidence:** The existing WorkOrder–Part diagram above is
+Isa's documented choice only. A diagram jointly selected by both pods and a
+corresponding Discord post, image, caption, channel, date, and message link were
+not verified. Those requirements remain outstanding and are not claimed here.
 
 ### Reciprocal GitHub peer review with Tunay
 
@@ -597,17 +644,18 @@ Our own-pod GitHub reviews are documented separately:
 - [Review of my portfolio by Tunay — Issue #2](https://github.com/isa-babayev-ibabayev/databases-portfolio/issues/2)
 - [My review of Tunay's portfolio — Issue #2](https://github.com/tunaydaldaban-beep/databases-portfolio/issues/2)
 
-Those reviews provide evidence of collaboration inside our pod. They do not
-replace the professor's neighboring-pod meeting or Discord post.
+Those reviews provide evidence of collaboration inside our pod. They are
+separate from the later neighboring-pod discussion and do not replace the
+unverified jointly selected image and Discord post.
 
 ---
 
 ## My personal Module 2 study
 
-**Date:** 15 October 2026  
-**Study duration:** 1 hour (as reported)  
-**Participant:** İsa Babayev for the personal study. I also had the separate
-15-minute Module 2 discussion with Tunay described above.  
+**Date:** 15 October 2026<br>
+**Study duration:** 1 hour (as reported)<br>
+**Participant:** İsa Babayev for the personal study. I also completed the two
+separate 15-minute Task Pod segments with Tunay described above.<br>
 **Class attendance:** We did not participate in the class when Module 2 was given.
 
 The following is a simple, everyday explanation of the learning experience.
