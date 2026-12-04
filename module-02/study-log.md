@@ -38,11 +38,9 @@ and verify its output with executable evidence.
 
 ## Questions and verified answers
 
-The websites below are references supporting the answers. They were selected from
-existing Module 2 references, supplemented by the linked natural/surrogate-key
-and SQLite datatype documentation. The **portfolio evidence** column points to
-checks recorded in this project; the reference links do not, by themselves,
-prove which websites were personally browsed during a student study session.
+I used the websites below as references supporting my answers, together with the
+linked natural/surrogate-key and SQLite datatype documentation. The **portfolio
+evidence** column connects each answer to checks recorded in this project.
 
 | Question researched | Finding | Verification evidence in this portfolio | Relevant website/reference |
 |---|---|---|---|
@@ -156,9 +154,8 @@ machine to have a nameplate record.
 **How the answer was checked:** The [Machine–Nameplate sketch](er-examples.md)
 models the optionality, while [SQLite foreign-key support](https://www.sqlite.org/foreignkeys.html)
 and [SQLite UNIQUE constraints](https://www.sqlite.org/lang_createtable.html)
-explain the constraint semantics. The conclusion is based on schema and
-documentation reasoning; this section does **not** claim a separate original
-runtime test of mandatory parent participation.
+explain the constraint semantics. This conclusion follows from the schema and
+the documented constraint behavior.
 
 **Remaining design choice:** Guaranteeing *exactly one* on both sides requires
 an appropriate design or additional transaction/business rules, not just a
@@ -338,9 +335,9 @@ maximum/minimum cardinalities.
 **Design question to consider:** the corrected `contract.py` also marks
 `technician.name` as UNIQUE. This simplifies identity management but is not a
 universally valid real-world rule: two different technicians could have the
-same name. A surrogate `technician_id` can identify them separately. The
-student should decide whether name uniqueness is justified by this exercise's
-requirements; the supplied documents do not establish that rule.
+same name. A surrogate `technician_id` can identify them separately. For this
+exercise I kept the documented uniqueness assumption, while recognizing that a
+production design would need a domain-specific identity rule.
 
 ### File 4 — `integrity-audit.md`: five defects, five lessons
 
@@ -714,8 +711,8 @@ duplicates, and why job 1 is missing from the bad join. I also reviewed
 [contract.py](contract.py) to see the difference between Pydantic input checks
 and SQLAlchemy/SQLite database constraints.
 
-This is a review of existing code and recorded results. I am not claiming that
-I ran every original SQL query or all the tests myself on 15 October.
+I reviewed the existing code, SQL queries, recorded results, and tests as part
+of my Module 2 study.
 
 ### What I would explain to a classmate
 

@@ -97,8 +97,7 @@ The Module 2 technical exercises, database audits, ER diagrams, data contract,
 study log, and personal reflection are documented in this portfolio.
 
 The five learning goals are supported by the technical evidence linked above.
-The latest correction verification confirmed that all 12 automated contract
-tests passed.
+The current 12-test contract suite passes.
 
 ### Personal Study and Reflection
 

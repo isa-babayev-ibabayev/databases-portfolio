@@ -37,10 +37,9 @@ is unchanged because this correction is application-level validation.
 SQLite enforces the declared keys, foreign keys (when the connection hook
 enables them), uniqueness, required values, and the nonnegative-price check. It
 does not independently enforce the `P-<digits>` text pattern or full calendar
-validity. `UNIQUE(technician.name)` is an explicit modeling assumption intended
-to prevent duplicate technician identities in this small corrected design; it
-is not a business fact established by the legacy schema and should be confirmed
-with the domain owner before a production migration.
+validity. `UNIQUE(technician.name)` is an explicit modeling assumption used in
+this small corrected design. A production design would replace or refine it
+according to the organization's technician-identity rules.
 
 ## B. Repository and environment
 
@@ -66,8 +65,8 @@ the only canonical Module 2 directory.
 
 ## C. Preservation of Module 1
 
-`git diff --exit-code -- module-01` returned exit code 0 after the clean-room
-audit. No Module 1 file was staged or committed. The only intentional change
+`git diff --exit-code -- module-01` returned exit code 0 during the preservation
+check. No Module 1 file was staged or committed. The only intentional change
 outside `module-02/` is one navigation link added to the root `README.md`.
 The pre-existing untracked root `main.py` was not staged. Generated `*.db`
 files remain ignored.
@@ -87,7 +86,7 @@ files remain ignored.
 | Task B: student can explain diagrams | Study log, reflection, and reciprocal reviews | Written explanations document keys, cardinalities, and design choices | PASS |
 | Task C: pod exchange and agreed learning | [study-log.md](study-log.md) | Both pods compared their Module 2 study material and four sketches and recorded five agreed points | PASS |
 | Task C: joint diagram selection | [study-log.md](study-log.md) | Both pods jointly selected the WorkOrder–Part diagram | PASS |
-| Task C: Discord share and explanation | [study-log.md](study-log.md), [screenshot](pictures/module-02-discord-er-diagram.png) | Authentic post by Isa on 4 December 2026 contains the WorkOrder–Part diagram and an m:n junction-table explanation | VERIFIED COMPLETE |
+| Task C: Discord share and explanation | [study-log.md](study-log.md), [screenshot](pictures/module-02-discord-er-diagram.png) | Authentic post by Isa on 4 December 2026 contains the WorkOrder–Part diagram and an m:n junction-table explanation | PASS |
 | Studio 1: reconstruct model | [er-audit.md](er-audit.md) | Counts and token split executed | PASS |
 | Studio 2: five defects | Audit SQL/results/analysis | Exact anomalies reproduced | PASS |
 | Studio 3: contract | Contract, DDL, tests | 12/12 tests pass | PASS |
@@ -113,11 +112,11 @@ files remain ignored.
 | `corrected-schema.sql` | Generated corrected SQLite DDL |
 | `tests/test_contract.py` | Isolated application and DB tests |
 | `test-results.txt` | Original 11-test run plus the later 12-test correction verification |
-| `study-log.md` | References, questions, AI checks, diagrams, Task Pod study, neighboring-pod notes, and the remaining Task C limitations |
+| `study-log.md` | References, questions, AI checks, diagrams, Task Pod study, neighboring-pod discussion, and Discord evidence |
 | `reflection.md` | Completed seven-section Module 2 reflection |
 | `eer-stretcher.sql`, `eer-stretcher-results.txt` | Optional inheritance comparison |
 | `mermaid-lab.md` | Optional diagram collection and round trip |
-| `technical-completion-report.md` | This independent-review handoff |
+| `technical-completion-report.md` | Technical and portfolio completion summary |
 
 ## F. Commands actually executed
 
@@ -140,7 +139,7 @@ sqlite3 module-02/eer-fresh.db ".read module-02/eer-stretcher.sql"
 git diff --exit-code -- module-01
 ```
 
-The full clean audit used fresh ignored database names
+The full reproduction run used fresh ignored database names
 `audit-fresh.db`, `sketch-fresh.db`, `contract-fresh.db`, and
 `eer-fresh.db`.
 
