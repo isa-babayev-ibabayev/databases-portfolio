@@ -132,7 +132,7 @@ study material and four ER sketches, discussed
 jointly selected the WorkOrder–Part diagram for sharing. The
 [study log](study-log.md#neighboring-pod-discussion--online) documents the
 discussion and includes Habiba's
-[portfolio reference](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026).
+[portfolio reference](https://github.com/Habiba-AladdinDarwish/).
 
 Task C is **complete**. Isa shared the selected
 [WorkOrder–Part diagram](pictures/module-02-discord-er-diagram.png) in the course
