@@ -17,12 +17,12 @@ workbook and the notes from our classroom Tasks A, B, and C.
 | Task B — algebra check | [classroom notes](sql-notes.md), [formal algebra mapping](task4-algebra-to-plan.md) |
 | Task C — neighboring-pod discussion | [classroom discussion notes](sql-notes.md), [Python plan comparison](plan-comparison.py), [fresh comparison output](evidence/plan-comparison-results.txt) |
 | Curiosity Swap 1 | [documented first exchange](sql-notes.md#curiosity-swap-1--classroom-discussion) |
-| Curiosity Swap 2 | [student-confirmed end-of-class exchange](sql-notes.md#curiosity-swap-2--end-of-class-exchange) |
+| Curiosity Swap 2 | [retrospective record; original question list not preserved](sql-notes.md#curiosity-swap-2--end-of-class-exchange) |
 | Curiosity experiment | [SQL](curiosity-index-experiment.sql), [saved results](evidence/curiosity-index-results.txt) |
 | Discord question | [posted Module 3 question](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859) |
 | Reflection | [ref03.md](../Reflections/ref03.md) |
 | Automated verification | [tests](tests/test_module03.py), [saved results](evidence/test-results.txt) |
-| Independent audit | [technical completion report](technical-completion-report.md) |
+| Technical summary | [technical completion report](technical-completion-report.md) |
 
 ## Setup and reproduction
 
@@ -114,6 +114,9 @@ The shared classroom record identifies this pod and division of work:
 I joined Sanjay's pod as a guest member. My part was relational algebra. I
 mapped `SELECT * FROM maint_job WHERE technician = 'Beier'` to an algebra
 expression and compared it with Gemini. Jomarie was absent from this session.
+The workbook allocates approximately 30 minutes to the main-pod study, but our
+records do not preserve the actual session duration, so I do not claim a
+specific duration here.
 The links below support our shared classroom work; Sanjay's individual scripts
 and portfolio implementation are not presented as my work.
 
@@ -143,7 +146,9 @@ I also participated in Task C with a neighboring pod. We compared Windows and
 macOS query plans and discussed function-wrapped predicates, leading
 wildcards, covering indexes, and an unresolved question about partial searches.
 The known Windows screenshot shows SQLite CLI 3.53.4. The macOS SQLite version
-and the neighboring pod's complete raw output were not recorded.
+and the neighboring pod's complete raw output were not recorded. The available
+records also do not identify the neighboring participants or preserve the
+approximately 15-minute duration specified by the workbook.
 
 I remember our classroom questions about leading wildcards, `UPPER()` on an
 indexed column, and covering indexes. We discussed these topics with a
@@ -163,15 +168,14 @@ No answer is claimed, and the post is separate from the two peer exchanges.
 | Task A participation and verified plans | **COMPLETE — I participated and the execution plans are verified** |
 | My Task A predictions | **COMPLETE — My predictions are documented and compared with the verified query plans** |
 | Task B algebra comparison | **COMPLETE — my workstream and Gemini comparison are documented** |
-| Task C neighboring-pod discussion | **COMPLETE — Student confirmed and documented** |
-| Curiosity Swap 1 | **COMPLETE — Documented and student confirmed** |
-| Curiosity Swap 2 | **COMPLETE — Student confirmed; original details not recorded** |
-| Person-to-person curiosity exchanges | **COMPLETE — Two separate exchanges confirmed** |
-| Technical curiosity SQL experiment | **VERIFIED COMPLETE — Separate technical exercise** |
+| Task C neighboring-pod discussion | **PARTIALLY DOCUMENTED — technical conclusions verified; collaboration metadata incomplete** |
+| Curiosity Swap 1 | **DOCUMENTED — questions and neighboring-pod discussion preserved** |
+| Curiosity Swap 2 | **RETROSPECTIVE RECORD — exchange recalled; original question list not preserved** |
+| Technical curiosity SQL experiment | **VERIFIED — separate technical exercise** |
 | Reflection | **COMPLETE** |
 | Discord question | **COMPLETE — [Posted and linked](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859); no answer claimed** |
 
-The technical portfolio, classroom questions, confirmed Tasks A–C, and both
-curiosity exchanges are complete. The second exchange is recorded
-retrospectively from my confirmation because its original question list was not
-preserved. Any instructor-specific approval remains outside the current evidence.
+The five technical learning goals are complete. The classroom record remains
+honest about what was not preserved: the main-pod duration, the Task C
+participants and duration, the neighboring macOS version and raw plan, the
+exact Gemini transcript, and the second exchange's original question list.

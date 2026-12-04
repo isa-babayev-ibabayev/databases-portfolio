@@ -38,6 +38,9 @@ as follows:
 | Me | Relational algebra ↔ SQL |
 | Myo | Tuning and security |
 
+The workbook assigns approximately 30 minutes to this pod-study phase. Our
+available notes do not record the actual duration, so I leave it undocumented.
+
 The supporting records are [Sanjay's shared notes](https://github.com/yajnas-crpto/databases_portfolio_sanjay/blob/main/Module03/sql-notes.md),
 [Sebastian's notes](https://github.com/Emannual20/databases-portfolio/blob/main/Module03/sql-notes.md),
 and [Sanjay's reflection](https://github.com/yajnas-crpto/databases_portfolio_sanjay/blob/main/Reflections/ref03.md).
@@ -269,9 +272,10 @@ case-insensitive or partial-text searches for possible Discord follow-up.
 
 [Sanjay's notes](https://github.com/yajnas-crpto/databases_portfolio_sanjay/blob/main/Module03/sql-notes.md)
 and [Sebastian's notes](https://github.com/Emannual20/databases-portfolio/blob/main/Module03/sql-notes.md)
-provide the shared record. My participation is also personally confirmed. The
-neighboring pod's complete raw output and macOS SQLite version are still
-unavailable.
+provide the shared record. They do not identify the neighboring participants
+or record the actual discussion duration. The neighboring pod's complete raw
+output and macOS SQLite version are also unavailable. The technical conclusions
+are reproducible, but this collaboration metadata cannot be reconstructed.
 
 ### Cross-source technical comparison
 
@@ -312,7 +316,7 @@ plan.
 
 ### Curiosity Swap 1 — Classroom Discussion
 
-**Status:** COMPLETE — DOCUMENTED AND STUDENT CONFIRMED
+**Status:** DOCUMENTED — questions and neighboring-pod discussion preserved
 
 During Module 3, our group collected some questions about SQLite indexes and
 query plans. We found these questions interesting:
@@ -338,8 +342,8 @@ not fully explain it, so we kept it as an unresolved question for Discord.
 - [My Task C neighboring-pod notes](#10-task-c--neighboring-pod-discussion)
 - [My posted Discord question](#discord-question)
 
-I remember the questions and the neighboring-pod discussion, and I personally
-confirm that this took place during the first scheduled curiosity exchange.
+I remember the questions and the neighboring-pod discussion. The linked shared
+notes preserve the same topics, although they do not record the exact timing.
 
 #### Technical follow-up
 
@@ -372,8 +376,7 @@ confirm that this took place during the first scheduled curiosity exchange.
 - Relational algebra describes meaning while a query plan describes a physical
   strategy — [Task 4](task4-algebra-to-plan.md).
 
-The shared record supports the questions and neighboring-pod discussion. I also
-personally confirm that this was the first scheduled curiosity exchange. The
+The shared record supports the questions and neighboring-pod discussion. The
 technical sources above explain the behavior.
 
 ### Independent curiosity experiment — when indexes do not help
@@ -399,7 +402,7 @@ maintained on writes even when a particular query cannot use them.
 
 ### Curiosity Swap 2 — End-of-Class Exchange
 
-**Status:** COMPLETE — STUDENT CONFIRMED; ORIGINAL DETAILS NOT RECORDED
+**Status:** RETROSPECTIVE RECORD — original question list not preserved
 
 We also exchanged curiosity questions a second time at the end of class. I
 remember taking part in this exchange, but I did not save a separate list of the
@@ -427,22 +430,22 @@ and this post is not presented as a second person-to-person curiosity exchange.
 | Explain `GROUP BY` and `HAVING` | `WHERE` filters rows; `HAVING` filters groups | Executed against the warehouse and verified with aggregate checks |
 | How to handle substring search? | Consider trigram FTS | Two-character `ei` is too short for the normal trigram match |
 
-## 14. Remaining external limitations
+## 14. Evidence limitations
 
 - The two classroom records preserve conflicting group predictions. My own
   Task A predictions are documented and compared with the saved plans. I
   supplied the text later, and no separate pre-execution classroom note is
   claimed.
-- I took part in the neighboring-pod segment, but the macOS SQLite version and
-  complete raw output are unavailable.
-- Both scheduled curiosity exchanges took place. The first exchange is
-  documented above, while the second is confirmed from my memory and has no
-  separate original question list.
+- I took part in the neighboring-pod segment, but its participant names,
+  actual duration, macOS SQLite version, and complete raw output were not
+  preserved. The main-pod duration was not preserved either.
+- The first curiosity exchange is documented above. I remember a second
+  end-of-class exchange, but no original question list or transcript survives.
 - I posted the partial-search question in the course Discord server and linked
   the message above. No answer is claimed, and the post is separate from the
   two peer exchanges.
-- The second-exchange completion is a retrospective student confirmation, not
-  an independently preserved transcript or question list.
+- The second exchange is a retrospective record, not independently preserved
+  evidence of its original details.
 
 ## 15. Final completion matrix
 
@@ -452,12 +455,11 @@ and this post is not presented as a second person-to-person curiosity exchange.
 | Task A classroom work | **COMPLETE** | I participated; the differing shared predictions remain intact; the execution plans are verified |
 | My Task A predictions | **COMPLETE — DOCUMENTED AND COMPARED** | My predictions are present and match the saved execution plans; no separate pre-execution note is claimed |
 | Task B algebra comparison | **COMPLETE** | My selection expression, our Gemini comparison, and Sanjay's reflection document the contribution |
-| Task C neighboring-pod exchange | **COMPLETE** | I participated; shared notes record the event; the macOS version and complete raw output are unavailable |
+| Task C neighboring-pod exchange | **PARTIALLY DOCUMENTED** | Technical conclusions verified; neighboring participants, duration, macOS version, and raw output were not preserved |
 | Studios 1–4 | **VERIFIED** | Task reports, SQL, plan evidence, benchmark and injection output |
 | Optional Studio 5 | **VERIFIED** | Three equivalent query forms and automated comparison |
-| Curiosity Swap 1 | **COMPLETE — DOCUMENTED AND STUDENT CONFIRMED** | Three index questions, their sources, and the neighboring-pod discussion are recorded above |
-| Curiosity Swap 2 | **COMPLETE — STUDENT CONFIRMED; ORIGINAL DETAILS NOT RECORDED** | I confirm the end-of-class exchange; I did not preserve a separate question list |
-| Person-to-person curiosity exchanges | **COMPLETE — TWO SEPARATE EXCHANGES CONFIRMED** | The first is documented; the second is retrospectively confirmed |
-| Technical curiosity SQL experiment | **VERIFIED COMPLETE** | Disposable SQL and saved output; separate from the two human exchanges |
+| Curiosity Swap 1 | **DOCUMENTED** | Three index questions, their sources, and the neighboring-pod discussion are recorded above |
+| Curiosity Swap 2 | **RETROSPECTIVE RECORD** | I remember the end-of-class exchange; the original question list was not preserved |
+| Technical curiosity SQL experiment | **VERIFIED** | Disposable SQL and saved output; separate from the two human exchanges |
 | Reflection | **VERIFIED AS DOCUMENTED** | Seven required reflection headings in `../Reflections/ref03.md` |
 | Discord follow-up | **COMPLETE** | [Module 3 question posted and linked](https://discord.com/channels/1064132619735928932/1064145704391561298/1566944448900898859); no answer is required or claimed |
