@@ -97,7 +97,7 @@ files remain ignored.
 | Studio 2: five defects | Audit SQL/results/analysis | Exact anomalies reproduced | PASS |
 | Studio 3: contract | Contract, DDL, tests | 12/12 tests pass | PASS |
 | Reflection four questions | [reflection.md](reflection.md) | Technical claims trace to outputs | PASS |
-| Personal reflection | [Reflections/ref02.md](../Reflections/ref02.md) | Seven-section reflection is published; personal recollections remain student-owned | COMPLETE / HUMAN CLAIMS |
+| Personal reflection | [Reflections/ref02.md](../Reflections/ref02.md) | Seven-section reflection is published; personal recollections remain student-owned | COMPLETE |
 | Optional 4: EER inheritance | [eer-stretcher.sql](eer-stretcher.sql) | Both schemas executed; expected failures captured | PASS (optional) |
 | Optional 5: Mermaid lab | [mermaid-lab.md](mermaid-lab.md) | Three diagrams and round-trip critique prepared | PARTIAL (optional; no CLI render/Discord) |
 
