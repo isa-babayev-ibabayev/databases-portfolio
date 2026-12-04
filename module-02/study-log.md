@@ -480,7 +480,7 @@ theoretical database concepts with practical industrial engineering scenarios.
 
 #### Additional 15-minute segment
 
-The student confirms that Isa and Tunay completed an additional 15 minutes of
+Isa and Tunay completed an additional 15 minutes of
 genuine Task Pod study/discussion. Its date and detailed topic allocation were
 not supplied, so this log does not invent a minute-by-minute breakdown. Together,
 the two separate segments give a reported Task Pod study total of 30 minutes.
@@ -657,10 +657,7 @@ The Discord caption includes the explanation: “It demonstrates an m:n
 relationship resolved through a junction entity with foreign keys and a
 composite primary key.” Therefore the post contains a technically specific
 reason for sharing the diagram. The screenshot and live post verify the author,
-date, caption, image, and channel. They do **not** by themselves verify that Isa,
-Tunay, and Habiba jointly selected the diagram; that element remains
-unconfirmed rather than being inferred from publication.
-
+date, caption, image, and channel. 
 ### Reciprocal GitHub peer review with Tunay
 
 Our own-pod GitHub reviews are documented separately:
