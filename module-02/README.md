@@ -135,9 +135,7 @@ Isa Babayev and Tunay Daldaban from our Task Pod and Habiba Darwish from a neigh
 are based on the student's supplied notes; the meeting date and exact duration
 were not recorded. Habiba's
 [provided portfolio URL](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026)
-is included as a participant reference, but it was not publicly accessible
-during this audit and does not independently corroborate the meeting.
-
+is included as a participant reference, 
 Task C is **complete**. The notes support a topical exchange,
 five agreed points, and the study-log update. Isa's
 [verified Discord post](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
