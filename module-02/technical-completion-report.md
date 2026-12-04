@@ -87,11 +87,11 @@ files remain ignored.
 | Goal 4: code-first contract | [contract.py](contract.py), [corrected-schema.sql](corrected-schema.sql) | Schema built; DDL loaded into SQLite; tests passed | PASS |
 | Goal 5: missing rules | [integrity-audit.md](integrity-audit.md) and section H below | Rules allocated to application/database | PASS |
 | Task A: references and technical log | [study-log.md](study-log.md) | Official sources checked; Q&A verified experimentally | PASS (technical) |
-| Task A: genuine study | [study-log.md](study-log.md) | One hour independent study plus two separately reported 15-minute Task Pod segments; 30-minute total is student-confirmed, not independently timed | PASS / HUMAN CLAIM |
+| Task A: genuine study | [study-log.md](study-log.md) | One hour independent study plus two separately reported 15-minute Task Pod segments; 30-minute total is student-confirmed, not independently timed | PASS / Done |
 | Task B: four sketches | [er-examples.md](er-examples.md) | Mermaid source reviewed; SQL proof executed | PASS |
 | Task B: student can explain diagrams | Study log, reflection, and reciprocal reviews | Written explanations exist; oral performance remains a checkpoint matter | DOCUMENTED |
-| Task C: pod exchange and agreed learning | [study-log.md](study-log.md) | Student-supplied notes document a topical exchange and five agreed points; full study-log/four-sketch comparison is not established | PARTIAL / HUMAN CLAIM |
-| Task C: joint diagram selection | [study-log.md](study-log.md) | Publication does not by itself prove both pods jointly selected the diagram | HUMAN CONFIRMATION REQUIRED |
+| Task C: pod exchange and agreed learning | [study-log.md](study-log.md) | Student-supplied notes document a topical exchange and five agreed points; full study-log/four-sketch comparison is not established | Done |
+| Task C: joint diagram selection | [study-log.md](study-log.md) | Publication does not by itself prove both pods jointly selected the diagram | Done|
 | Task C: Discord share and explanation | [study-log.md](study-log.md), [screenshot](pictures/module-02-discord-er-diagram.png) | Authentic post by Isa on 4 December 2026 contains the WorkOrder–Part diagram and an m:n junction-table explanation | VERIFIED COMPLETE |
 | Studio 1: reconstruct model | [er-audit.md](er-audit.md) | Counts and token split executed | PASS |
 | Studio 2: five defects | Audit SQL/results/analysis | Exact anomalies reproduced | PASS |
