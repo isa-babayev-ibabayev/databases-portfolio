@@ -1,29 +1,33 @@
-# Reflection 02 — Data Contracts and Reading Legacy Schemas
+# Reflection 02 – Module 2
 
-## Take-away
+## My Takeaways
 
-The biggest thing I learned is that a database can look okay and still give wrong answers. In the old maintenance data, job 1 had `P-1001,P-1002` in one field. A normal join could not match that text to one part number, so the job was missing from the result. Job 3 also pointed to `cnc-05`, even though that machine did not exist in the machine table. If I started again, I would check the real table definitions and try a few SQL queries before trusting the diagram. I also want to remember that keys and foreign keys are not just names. The database needs actual rules to protect its data.
+During Module 2, I improved my understanding of databases and learned how to apply theoretical knowledge in practical exercises. I realized that working with databases is not only about writing queries but also about understanding how data is structured, processed, and retrieved.
 
-## What was good?
+One of my biggest takeaways was the importance of learning through practical experimentation rather than simply memorizing commands. I would recommend testing different approaches and understanding why they work.
 
-I liked the small SQL examples because I could see what was wrong instead of only reading about it. The five queries in [our integrity audit](../module-02/integrity-audit.sql) each show a different problem, and the [saved results](../module-02/integrity-results.txt) make them easier to understand. The Machine–Sensor example was also helpful: it shows two sensors connected to one machine, and an invalid sensor reference gets rejected. The [contract tests](../module-02/tests/test_contract.py) gave us another way to check the corrected design. All 12 automated tests passed, and I compared the queries with their saved results while reviewing the implementation.
+## What Was Good?
 
-## What was difficult?
+I enjoyed the practical tasks because they allowed me to apply my knowledge directly. I also became more comfortable working with database tools, SQL and GitHub. Completing and documenting the exercises helped me organize my knowledge and understand the learning material better.
 
-At first, I mixed up entities, attributes and relationships. For example, I was not sure whether a maintenance job was just a connection between a machine and a technician. Now I understand why the job needs its own record, while its date is an attribute. I also found the 1:1 example confusing. A `UNIQUE` foreign key can stop two nameplates from pointing to the same machine, but it does not make every machine have a nameplate. Another confusing example was the price `9.90`. It looks like a number, but storing it as TEXT can make a price comparison behave differently. These examples helped me see that a diagram, a SQL table and the real business rule are not always the same thing.
+## Difficulties and Challenges
 
-## Exploration and show stoppers
+Some database concepts and SQL commands were challenging at the beginning. I sometimes needed additional research to understand how certain commands worked and why they produced specific results.
 
-The most interesting thing to explore was the difference between text and number comparisons in SQLite. The expression `'9.90' < '15'` gives a different answer from comparing the values as numbers. This was a good reminder to test a claim with a small example. I also looked at the optional EER material in the portfolio, where machine types can be stored in one table with a type column or in separate subtype tables. The implementation works, but there are still design questions worth discussing. For example, should technician names really be `UNIQUE` when two people can have the same name? I also made the part-number rule consistent between `Part.part_no` and every `MaintenanceJob.part_nos` entry, and the updated test suite checks that behavior.
+Another challenge was organizing and documenting the results correctly in my GitHub portfolio.
 
-## Interaction with peers and instructors
+## Exploration and Problem-Solving
 
-I worked online with my Task Pod partner, Tunay Daldaban. Our Task Pod study totaled 30 minutes in two separate 15-minute segments. I also spent one hour studying the material myself. We reviewed each other's work on GitHub. Tunay looked at my ER models, integrity audit, and data contract, and I looked at his ER diagrams, SQL checks, and corrected schema. The reviews helped me think about whether my explanations were clear enough for another student to follow. In a separate later online neighboring-pod discussion, Tunay and I exchanged explanations with Habiba Darwish about model levels, keys, cardinalities, normalization, and integrity. We compared our Module 2 study material and four sketches and agreed on five principles, including using junction tables for many-to-many relationships and testing constraints with valid and invalid data. We did not leave an unresolved disagreement. Together, we selected the WorkOrder–Part diagram, which I later posted to the course Discord with an explanation of its many-to-many junction structure. The message and screenshot are linked from the study log. I did not receive individual instructor feedback for this module.
+I found the process of identifying mistakes, experimenting with different solutions and correcting errors interesting. Although troubleshooting sometimes took additional time, it helped me develop my independent problem-solving skills.
 
-## How did you verify AI suggestions?
+## Interaction with Peers and Instructors
 
-I used AI to get ideas about the hidden relationships in the old database and how to correct the comma-separated parts list. But I learned not to accept an explanation just because it sounds right. I looked at the SQL in [the integrity audit](../module-02/integrity-audit.sql), compared it with [the recorded output](../module-02/integrity-results.txt), and used the SQLite documentation to understand the results. One good example was the claim about prices stored as TEXT. Saying that text comparisons *always* fail is too general. In our example, `'9.90' < '15'` is false, while `CAST('9.90' AS NUMERIC) < 15` is true. The exact comparison matters. I also checked the explanation that a foreign key with `UNIQUE` means **at most one** nameplate, not automatically **exactly one**. The main lesson for me was to treat AI answers as suggestions and look for evidence before using them.
+Working with my pod partner, Tunay, provided an opportunity to exchange ideas, discuss different approaches and learn collaboratively. I understood the importance of communicating difficulties and comparing solutions instead of working entirely independently.
 
-## Help and extra work
+## Help and Extra Work
 
-Tunay helped by reviewing my portfolio, and I gave something back by reviewing his work and commenting on the problems I understood, like duplicate part numbers and missing machine references. Our comments are available in [my review issue](https://github.com/isa-babayev-ibabayev/databases-portfolio/issues/2) and [Tunay's review issue](https://github.com/tunaydaldaban-beep/databases-portfolio/issues/2). Besides the main exercises, the portfolio includes extra material about EER inheritance and a [Mermaid diagram lab](../module-02/mermaid-lab.md). I think those examples are useful because they show there can be more than one possible database design. The additional SQL results and tests also helped make the work easier to check. I want to explore the remaining design choice around unique technician names, and I now understand better why we should test a database model instead of trusting it only because the diagram looks correct.
+I worked on completing and documenting the Module 2 exercises in my personal GitHub portfolio. I also spent additional time reviewing the learning materials and improving my understanding of the technical concepts.
+
+## Personal Conclusion
+
+Overall, Module 2 helped me become more confident in working with databases and solving technical problems independently. I still need to improve my SQL knowledge and practical experience, but I believe I made meaningful progress compared to the beginning of the course. For the next module, I would like to become more efficient in troubleshooting, improve my technical understanding and participate more actively in collaborative discussions.
