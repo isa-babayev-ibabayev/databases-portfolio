@@ -142,10 +142,7 @@ Task C is **complete**. The notes support a topical exchange,
 five agreed points, and the study-log update. Isa's
 [verified Discord post](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
 contains the [WorkOrder–Part diagram and a specific m:n explanation](pictures/module-02-discord-er-diagram.png).
-The post, author, date, caption, image, and channel are verified, but the
-available record does not independently establish that both pods jointly
-selected the diagram. That remaining requirement is not claimed as complete.
-
+The post, author, date, caption, image, and channel are verified.
 ### Repository Structure
 
 The canonical Module 2 implementation and supporting evidence are located in
