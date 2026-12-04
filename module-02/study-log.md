@@ -14,8 +14,11 @@ complete its neighboring-pod activity on that occasion. A later, separate
 online neighboring-pod discussion did take place with **Habiba Darwish**, based
 on the student's supplied notes. Those notes document a topical exchange and
 five agreed learning points, but not a walkthrough of both complete study logs
-and all four sketches. No jointly selected ER image or Discord post has been
-verified, so those Task C elements remain outstanding.
+and all four sketches. On **4 December 2026**, Isa published the WorkOrder–Part
+diagram in the course Discord channel with a specific explanation of its m:n
+junction-table structure. The post and screenshot are verified below. The
+available record still does not independently establish joint selection by both
+pods.
 
 Some implementation and technical checks were prepared with AI assistance.
 Saved SQL results and test records are portfolio evidence, not proof that I
@@ -571,9 +574,9 @@ I chose this diagram as a clear example for the record because it shows why
 parts, and the same part can appear in many orders. This is easier to see as a
 diagram than as a comma-separated list in a database column.
 
-**Joint selection:** This is my documented choice for our study notes. Tunay's
-agreement to select it together has not been confirmed, so I am not claiming
-that we jointly selected it or submitted it to the class.
+**Joint selection:** This is my documented choice for our study notes. The
+diagram was later submitted to the class Discord, but the available discussion
+record does not independently confirm that both pods jointly selected it.
 
 ### Neighboring-Pod Discussion — Online
 
@@ -605,7 +608,7 @@ They are not presented here as a verified timeline. The notes show a genuine
 topical exchange, but do not establish that both pods walked through their
 complete study logs and all four Task B sketches.
 
-#### Five agreed learning points
+#### Agreed learning (pod discussion)
 
 The following are the five student-reported conclusions from the discussion:
 
@@ -632,10 +635,31 @@ The supplied URL was not publicly accessible during this audit, so no Module 2
 files or independent collaboration corroboration could be established. This
 does not disprove the student-reported discussion.
 
-**Remaining Task C evidence:** The existing WorkOrder–Part diagram above is
-Isa's documented choice only. A diagram jointly selected by both pods and a
-corresponding Discord post, image, caption, channel, date, and message link were
-not verified. Those requirements remain outstanding and are not claimed here.
+### Module 2 — Shared ER Diagram on Discord
+
+On **4 December 2026 at 1:51 PM**, Isa posted the **WorkOrder–Part (m:n)**
+diagram in the course's `#db-general` Discord channel. The live message and its
+image were checked against the supplied screenshot.
+
+- [Original Discord message](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
+- [Authentic Discord screenshot](pictures/module-02-discord-er-diagram.png)
+
+![Discord post showing the Module 2 WorkOrder–Part ER diagram](pictures/module-02-discord-er-diagram.png)
+
+The diagram shows `WORK_ORDER` and `PART` connected through the associative
+entity `WORK_ORDER_PART`. Its two foreign keys form a composite primary key,
+making the hidden many-to-many relationship explicit and giving relationship
+data such as `quantity` a proper place. This directly supports Module 2's
+requirements on entities, keys, junction tables, and relationship
+cardinalities.
+
+The Discord caption includes the explanation: “It demonstrates an m:n
+relationship resolved through a junction entity with foreign keys and a
+composite primary key.” Therefore the post contains a technically specific
+reason for sharing the diagram. The screenshot and live post verify the author,
+date, caption, image, and channel. They do **not** by themselves verify that Isa,
+Tunay, and Habiba jointly selected the diagram; that element remains
+unconfirmed rather than being inferred from publication.
 
 ### Reciprocal GitHub peer review with Tunay
 
@@ -645,8 +669,8 @@ Our own-pod GitHub reviews are documented separately:
 - [My review of Tunay's portfolio — Issue #2](https://github.com/tunaydaldaban-beep/databases-portfolio/issues/2)
 
 Those reviews provide evidence of collaboration inside our pod. They are
-separate from the later neighboring-pod discussion and do not replace the
-unverified jointly selected image and Discord post.
+separate from the later neighboring-pod discussion and do not independently
+prove joint selection of the diagram that was later shared on Discord.
 
 ---
 

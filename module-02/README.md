@@ -17,6 +17,7 @@ ignored; every result can be rebuilt from source.
 - [Automated tests](tests/test_contract.py) and [test output](test-results.txt)
 - [Optional EER inheritance comparison](eer-stretcher.sql) and [results](eer-stretcher-results.txt)
 - [Optional Mermaid ER lab](mermaid-lab.md)
+- [Discord ER diagram evidence](pictures/module-02-discord-er-diagram.png) and [original message](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
 - [Reflection](reflection.md)
 - [Portfolio reflection — Ref 02](../Reflections/ref02.md)
 - [Technical completion report](technical-completion-report.md)
@@ -130,7 +131,8 @@ We also reviewed each other's Module 2 portfolios on GitHub:
 
 A later online discussion involved Isa Babayev and Tunay Daldaban from our Task
 Pod and Habiba Darwish from a neighboring Task Pod. The
-[discussion record and five agreed learning points](study-log.md#neighboring-pod-discussion--online)
+[discussion record](study-log.md#neighboring-pod-discussion--online) and
+[five agreed learning points](study-log.md#agreed-learning-pod-discussion)
 are based on the student's supplied notes; the meeting date and exact duration
 were not recorded. Habiba's
 [provided portfolio URL](https://github.com/Habiba-AladdinDarwish/Darwish_Databases_C2026)
@@ -139,9 +141,12 @@ during this audit and does not independently corroborate the meeting.
 
 Task C remains **partially complete**. The notes support a topical exchange,
 five agreed points, and the study-log update, but do not establish that both
-pods walked through their complete study logs and all four sketches. There is
-also no verified jointly selected ER image or Discord post. Those requirements
-are not claimed as complete.
+pods walked through their complete study logs and all four sketches. Isa's
+[verified Discord post](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
+contains the [WorkOrder–Part diagram and a specific m:n explanation](pictures/module-02-discord-er-diagram.png).
+The post, author, date, caption, image, and channel are verified, but the
+available record does not independently establish that both pods jointly
+selected the diagram. That remaining requirement is not claimed as complete.
 
 ### Repository Structure
 

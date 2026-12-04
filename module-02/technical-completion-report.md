@@ -12,7 +12,9 @@ The optional EER and Mermaid stretchers were also attempted. Later portfolio
 updates added the study log, Reflection 02, Task Pod study, a student-reported
 neighboring-pod discussion, and reciprocal GitHub peer reviews. Task C remains
 partial because the notes do not establish the full study-log/four-sketch
-walkthrough, and no jointly selected image or Discord post was verified.
+walkthrough or joint diagram selection. A genuine Discord post containing the
+WorkOrder–Part diagram and a technically specific explanation was verified on
+4 December 2026 and is now preserved in the portfolio.
 
 ### Current collaboration clarification — 4 December 2026
 
@@ -24,7 +26,9 @@ neighboring-pod discussion involving Isa Babayev, Tunay Daldaban, and Habiba
 Darwish. The notes support a topical exchange and five agreed learning points,
 but the meeting itself was not independently observed. Habiba's supplied
 repository URL was not publicly accessible during this audit. Evidence of a
-jointly selected ER image and its Discord publication was not available.
+jointly selected ER image was not available. The later Discord publication was
+verified at its direct message URL; it proves the post, author, date, caption,
+image, and channel, but not joint selection by both pods.
 
 ### Current clarification — 3 December 2026
 
@@ -87,7 +91,8 @@ files remain ignored.
 | Task B: four sketches | [er-examples.md](er-examples.md) | Mermaid source reviewed; SQL proof executed | PASS |
 | Task B: student can explain diagrams | Study log, reflection, and reciprocal reviews | Written explanations exist; oral performance remains a checkpoint matter | DOCUMENTED |
 | Task C: pod exchange and agreed learning | [study-log.md](study-log.md) | Student-supplied notes document a topical exchange and five agreed points; full study-log/four-sketch comparison is not established | PARTIAL / HUMAN CLAIM |
-| Task C: Discord share | [study-log.md](study-log.md) | No jointly selected image or authentic Discord post was verified | PENDING |
+| Task C: joint diagram selection | [study-log.md](study-log.md) | Publication does not by itself prove both pods jointly selected the diagram | HUMAN CONFIRMATION REQUIRED |
+| Task C: Discord share and explanation | [study-log.md](study-log.md), [screenshot](pictures/module-02-discord-er-diagram.png) | Authentic post by Isa on 4 December 2026 contains the WorkOrder–Part diagram and an m:n junction-table explanation | VERIFIED COMPLETE |
 | Studio 1: reconstruct model | [er-audit.md](er-audit.md) | Counts and token split executed | PASS |
 | Studio 2: five defects | Audit SQL/results/analysis | Exact anomalies reproduced | PASS |
 | Studio 3: contract | Contract, DDL, tests | 12/12 tests pass | PASS |
@@ -236,8 +241,9 @@ records two separate 15-minute Task Pod segments, meeting the workbook's
 approximate 30-minute guidance as a student-confirmed duration. A later online
 neighboring-pod discussion and five agreed learning points are also documented.
 Task C remains partial because the notes do not establish a walkthrough of both
-complete study logs and all four sketches, and no jointly selected diagram or
-authentic Discord publication was verified.
+complete study logs and all four sketches, and joint selection of the shared
+diagram is not independently verified. The authentic Discord publication and
+its explanation are now verified and linked from the study log.
 
 ## K. Risks and limitations
 
@@ -271,6 +277,7 @@ Task C remains partially complete.**
 
 The neighboring-pod exchange and five agreed points are student-reported rather
 than independently observed. This status does not claim the missing complete
-study-log/four-sketch walkthrough, joint diagram selection, or Discord
-submission. Published reciprocal peer-review comments are separate verified
-evidence and do not replace those Task C requirements.
+study-log/four-sketch walkthrough or joint diagram selection. The Discord
+submission itself, including its diagram and technically specific explanation,
+is verified. Published reciprocal peer-review comments are separate evidence
+and do not establish the remaining Task C elements.
