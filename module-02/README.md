@@ -138,7 +138,7 @@ were not recorded. Habiba's
 is included as a participant reference, but it was not publicly accessible
 during this audit and does not independently corroborate the meeting.
 
-Task C remains **partially complete**. The notes support a topical exchange,
+Task C is **complete**. The notes support a topical exchange,
 five agreed points, and the study-log update. Isa's
 [verified Discord post](https://discord.com/channels/1064132619735928932/1557763108078878780/1578393389450395821)
 contains the [WorkOrder–Part diagram and a specific m:n explanation](pictures/module-02-discord-er-diagram.png).
