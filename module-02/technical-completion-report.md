@@ -15,7 +15,7 @@ reviewed their Module 2 study material and four sketches, agreed on five learnin
 points, jointly selected the WorkOrder–Part diagram, and shared it on Discord
 with a technically specific explanation on 4 December 2026.
 
-### Collaboration record — 4 December 2026
+### Collaboration record — October
 
 Isa Babayev and Tunay Daldaban completed two separate 15-minute Task Pod study
 segments, for a total of 30 minutes. In a separate online neighboring-pod
@@ -25,7 +25,7 @@ the WorkOrder–Part diagram. The selected diagram and its m:n explanation were
 then shared on Discord; the portfolio preserves the direct message URL and
 screenshot.
 
-### Current clarification — 3 December 2026
+### Current clarification — October
 
 This clarification supersedes outdated status statements in the original
 October report without erasing its historical record. The shared
