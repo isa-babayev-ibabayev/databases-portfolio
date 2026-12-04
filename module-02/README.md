@@ -129,8 +129,7 @@ We also reviewed each other's Module 2 portfolios on GitHub:
 
 ### Task C — Neighboring-Pod Activity
 
-A later online discussion involved Isa Babayev and Tunay Daldaban from our Task
-Pod and Habiba Darwish from a neighboring Task Pod. The
+Isa Babayev and Tunay Daldaban from our Task Pod and Habiba Darwish from a neighboring Task Pod. The
 [discussion record](study-log.md#neighboring-pod-discussion--online) and
 [five agreed learning points](study-log.md#agreed-learning-pod-discussion)
 are based on the student's supplied notes; the meeting date and exact duration
