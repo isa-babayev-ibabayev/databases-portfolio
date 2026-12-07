@@ -96,13 +96,13 @@ and domain rules. It also demonstrated two important boundaries: CHECK alone
 accepts NULL, and the broad range still accepts the plausible but wrong value
 4500. See [`constraint-results.txt`](constraint-results.txt).
 
-## Task B — Pod Study
+## Task B — Pod Discussion
 
-[`integrity-notes.md`](integrity-notes.md#task-b--neighboring-pod-exercise)
-contains an **illustrative neighboring-pod exchange exercise** based on the
-executed results. No real neighboring-pod exchange, participant, date, or
-Discord post is claimed. Actual collaborative participation remains subject to
-student confirmation and evidence.
+I discussed constraints, invalid data, UPSERT, trigger behavior, and trigger
+cost with Sebastian Emmanuel Soon. The discussion also identified the
+INSERT-only alarm trigger's UPSERT update-path limitation as a useful follow-up
+question. The discussion summary and Sebastian's portfolio link are in
+[`integrity-notes.md`](integrity-notes.md#task-b--pod-discussion).
 
 ## Studio Task 1 — Constraints
 
@@ -173,8 +173,6 @@ The full recorded output is in [`test-results.txt`](test-results.txt).
   with temperature or vibration it is merely the assignment's derived product.
 - Foreign-key enforcement and `query_only` are connection-specific. The view is
   not an access-control boundary.
-- The actual Module 4 peer exchange remains unverified; the documented Task B
-  comparison is an exercise based on local results, not a historical claim.
 - Benchmark values describe one run and will vary by software build, hardware,
   and system load.
 

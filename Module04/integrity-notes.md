@@ -116,39 +116,81 @@ proved that `CHECK(value > 0)` accepts NULL because the expression is unknown,
 whereas `NOT NULL CHECK(value > 0)` rejects it. Full output is in
 [`constraint-results.txt`](constraint-results.txt).
 
-## Task B — Neighboring-Pod Exercise
+## Task B — Pod Discussion
 
-**Illustrative neighboring-pod exchange exercise — no real peer exchange is
-claimed or verified.**
+**Participants:**
 
-### Findings from our experiments
+- Isa Babayev
+- Sebastian Emmanuel Soon — [Sebastian's Database Portfolio](https://github.com/Emannual20/databases-portfolio)
 
-- A `REAL` affinity column in a non-STRICT table stored `hot` as text.
-- `STRICT` rejected `hot` but losslessly converted numeric text `42.5`.
-- `CHECK` alone did not reject NULL.
-- A composite `UNIQUE` constraint supplied the ingestion natural key.
-- The broad range allowed a plausible-looking but inappropriate value of 4500.
+During Module 4, Sebastian and I compared our understanding and results
+concerning constraints, invalid data, UPSERT, and triggers.
 
-### Example questions for another pod
+One result that surprised me was that an unconstrained SQLite table accepted a
+temperature value of `9000`. We also discussed how text such as `"hot"` could
+enter an unsafe table but be rejected when appropriate `STRICT` typing and
+constraints were used.
 
-1. Did numeric text get rejected or losslessly converted in your SQLite build?
-2. Does your CHECK constraint explicitly combine with NOT NULL?
-3. Which columns form a stable natural key for replayed sensor messages?
-4. Can a value pass your range rule while still being wrong for its metric?
+We discussed the difference between `CHECK` and `NOT NULL`. A particularly
+important point was that a `CHECK` constraint by itself is not equivalent to
+`NOT NULL`. This helped us understand why several integrity mechanisms may need
+to work together.
 
-### Illustrative technical comparison
+We also discussed replay-safe ingestion with UPSERT. In my test, importing the
+same CSV data twice did not create duplicate readings, demonstrating why an
+appropriate natural or unique key together with `ON CONFLICT` is useful for
+edge ingestion.
 
-A pod using only affinity might report that invalid text was stored, while a
-pod using `STRICT` should see a datatype constraint error for non-convertible
-text. A pod using only `CHECK(value > 0)` may be surprised that NULL passes; a
-schema combining it with `NOT NULL` rejects the missing value. These answers
-come from the local reproducible tests, not from another student's report.
+Another topic was trigger behavior. A vibration reading of `2.7` crossed the
+configured `2.0` threshold and caused the alarm trigger to create an alarm.
 
-### Points to verify in a real exchange
+We also discussed trigger cost. In my benchmark, inserting 10,000 readings took
+longer when the alarm trigger was enabled because the trigger also created
+approximately 5,000 alarm rows.
 
-The student's real exchange should record the other pod's actual schema,
-SQLite version, exact failing or accepted input, and observed error/result.
-Names, group number, date, or quotations still require genuine student evidence.
+One particularly interesting limitation was the interaction between UPSERT and
+the alarm trigger. If an existing vibration reading changes through the UPSERT
+update path, for example from `1.0` to `3.0`, an alarm trigger defined only as
+`AFTER INSERT` does not handle that update case.
+
+We discussed that an additional appropriate `UPDATE` trigger could be
+investigated if alarm generation is also required when an existing value is
+changed.
+
+### What surprised us?
+
+An unconstrained database can accept values that clearly do not make sense for
+the intended domain. Examples included an extreme value such as `9000` and an
+incorrect type such as `"hot"`.
+
+### Which constraint was difficult?
+
+We discussed the distinction between `CHECK` and `NOT NULL`. The important
+lesson was that domain validation and missing-value validation are separate
+concerns.
+
+### What did we agree on?
+
+We agreed that database-level constraints are important because application
+code should not be the only layer protecting data. We also agreed that:
+
+- UPSERT is useful for replay-safe ingestion;
+- triggers are useful for automatic database-side actions;
+- trigger behavior must be tested rather than assumed;
+- triggers may impose a measurable performance cost.
+
+### What remains unresolved or worth investigating?
+
+An interesting follow-up is how alarm behavior should work when an existing
+reading is modified through the UPSERT update path. An additional `UPDATE`
+trigger is one possible design to investigate.
+
+### What I learned
+
+The discussion helped me connect constraints, UPSERT, and triggers as different
+layers of data protection. Comparing the results with Sebastian also made it
+clearer that database rules need both correctness testing and performance
+testing.
 
 ## Questions Asked to AI and Verification
 

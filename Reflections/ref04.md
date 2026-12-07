@@ -1,8 +1,5 @@
 # Reflection 04 — Data integrity at the edge
 
-> Draft based on the reproducible Module 4 evidence. The peer-interaction
-> paragraph is intentionally left for personal confirmation before submission.
-
 ## Take-away
 
 My main takeaway is that data integrity is not one constraint or one test. A
@@ -43,11 +40,11 @@ these measurements apply only to the recorded environment.
 
 ## Interaction with peers and instructors
 
-The neighboring-pod material in `integrity-notes.md` is an illustrative
-technical comparison, not a record of a real conversation. I still need to
-replace or confirm this paragraph with my actual Module 4 classroom exchange,
-including only details I genuinely remember or recorded. No group number,
-student name, date, quotation, or Discord activity has been invented.
+During Module 4, I discussed constraints, invalid data, UPSERT, trigger behavior,
+and trigger cost with [Sebastian Emmanuel Soon](https://github.com/Emannual20/databases-portfolio).
+Comparing our results made it clearer that database rules need both correctness
+testing and performance testing. We also identified the INSERT-only alarm
+trigger's behavior on an UPSERT update path as a useful follow-up question.
 
 ## How did you verify AI suggestions?
 
