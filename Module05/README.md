@@ -140,7 +140,7 @@ normalized reconstruction. `foreign_key_check` returned no rows and
 
 Both dashboards returned the same 350 groups.
 
-| Design | Dashboard median (ms) | Update rows | Update median (ms) | Base-table storage (KB) |
+| Design | Dashboard median (ms) | Update rows | Update median (ms) | Base-table storage (KiB) |
 |---|---:|---:|---:|---:|
 | Normalized 3NF | 121.0052 | 1 | 1.2915 | 3,976.0 |
 | Denormalized report with index | 151.9686 | 4,000 | 22.6925 | 10,832.0 |

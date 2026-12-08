@@ -46,7 +46,7 @@ uv run python -B -m unittest discover -s Module05/tests -v
 2. The counts must be 200,000 flat/report/job-part rows, 20,000 jobs, 50
    machines, and 10 parts.
 3. Round 5 must show one normalized row and 4,000 denormalized rows affected.
-4. `dbstat` should print bytes and KB. If unavailable, the demo says so rather
+4. `dbstat` should print bytes and KiB. If unavailable, the demo says so rather
    than inventing values.
 5. The indexed plan should name `ix_report_machine`; the unindexed plan should
    say `SCAN report_jobpart` without that index.
@@ -60,7 +60,7 @@ uv run python -B -m unittest discover -s Module05/tests -v
 I kept the transactional data normalized so each machine site and part price is
 stored once. I also built a 200,000-row report table that repeats those values
 for dashboard reads. In Round 5, changing `cnc-02` updated one machine row but
-4,000 report rows. The report table used 10,832 KB, compared with 3,976 KB for
+4,000 report rows. The report table used 10,832 KiB, compared with 3,976 KiB for
 the normalized base tables. On my saved run, the indexed report query was
 slower than the normalized join, but removing the unsuitable machine index made
 the report faster. This shows that denormalization and indexing are workload
@@ -84,7 +84,7 @@ changes one row. The report statement changes 4,000 rows because every job-part
 row for the machine contains another copy of the site.
 
 I use SQLite `dbstat` for table storage. The normalized base tables used 3,976
-KB, while the report table used 10,832 KB without indexes. This is the storage
+KiB, while the report table used 10,832 KiB without indexes. This is the storage
 cost of redundancy.
 
 The saved dashboard medians were 121.0052 ms for the normalized join and

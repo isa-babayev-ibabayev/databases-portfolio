@@ -94,9 +94,9 @@ def print_round5(result: dict[str, Any]) -> None:
     print("\n2. Storage from dbstat")
     if storage["available"]:
         for design, value in storage["table_only_bytes"].items():
-            print(f"{design} base table bytes: {value} ({value / 1024:.1f} KB)")
+            print(f"{design} base table bytes: {value} ({value / 1024:.1f} KiB)")
         for design, value in storage["index_inclusive_bytes"].items():
-            print(f"{design} index-inclusive bytes: {value} ({value / 1024:.1f} KB)")
+            print(f"{design} index-inclusive bytes: {value} ({value / 1024:.1f} KiB)")
     else:
         print(f"dbstat unavailable: {storage['error']}")
 

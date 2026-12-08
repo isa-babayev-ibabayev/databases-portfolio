@@ -166,7 +166,7 @@ This negative index result occurs because the query reads a large share of the
 table and still needs temporary B-trees for grouping and ordering.
 
 Updating `cnc-02` changed one normalized row but 4,000 report rows. `dbstat`
-reported 3,976.0 KB for normalized base tables and 10,832.0 KB for the report
+reported 3,976.0 KiB for normalized base tables and 10,832.0 KiB for the report
 table, excluding indexes. Full evidence is linked from the README.
 
 ### Round 5 gate preparation

@@ -45,11 +45,11 @@ PRAGMA foreign_key_check|no rows
 
 Reproduced storage measurements
 -------------------------------
-normalized tables only|4071424 bytes|3976.0 KB
-denormalized report table only|11091968 bytes|10832.0 KB
+normalized tables only|4071424 bytes|3976.0 KiB
+denormalized report table only|11091968 bytes|10832.0 KiB
 denormalized/normalized table ratio|2.7243
-normalized tables plus relevant automatic indexes|8167424 bytes|7976.0 KB
-report table plus ix_report_machine|14082048 bytes|13752.0 KB
+normalized tables plus relevant automatic indexes|8167424 bytes|7976.0 KiB
+report table plus ix_report_machine|14082048 bytes|13752.0 KiB
 
 Reproduced site-update measurements on a disposable copy
 ---------------------------------------------------------

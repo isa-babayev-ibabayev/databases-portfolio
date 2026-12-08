@@ -20,7 +20,7 @@ SET site = 'Bielefeld'
 WHERE machine_id = 'cnc-02';
 ```
 
-| Design | Dashboard median (ms) | Site-update rows | Update median (ms) | Table storage (KB) | Redundancy |
+| Design | Dashboard median (ms) | Site-update rows | Update median (ms) | Table storage (KiB) | Redundancy |
 |---|---:|---:|---:|---:|---|
 | Normalized 3NF | 121.0052 | 1 | 1.2915 | 3976.0 | Minimal |
 | Denormalized report, indexed | 151.9686 | 4000 | 22.6925 | 10832.0 | Site, technician, and price repeated |

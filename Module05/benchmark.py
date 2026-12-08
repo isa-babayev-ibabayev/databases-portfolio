@@ -48,8 +48,8 @@ def main() -> int:
           f"{r5['denormalized_update']['median_ms']:.3f} ms median")
     storage = r5["storage"]
     if storage["available"]:
-        print(f"Normalized table storage: {storage['table_only_bytes']['normalized'] / 1024:.1f} KB")
-        print(f"Denormalized table storage: {storage['table_only_bytes']['denormalized'] / 1024:.1f} KB")
+        print(f"Normalized table storage: {storage['table_only_bytes']['normalized'] / 1024:.1f} KiB")
+        print(f"Denormalized table storage: {storage['table_only_bytes']['denormalized'] / 1024:.1f} KiB")
     else:
         print(f"dbstat unavailable: {storage['error']}")
     index = r5["index_experiment"]
