@@ -3,7 +3,7 @@
 ## PowerShell commands
 
 ```powershell
-$Portfolio = "C:\Users\HP\OneDrive - Azerbaijan Tourism and Management University\Desktop\databases-portfolio"
+$Portfolio = "C:\path\to\databases-portfolio"
 Push-Location $Portfolio
 python --version
 uv run python -B Module05/demo.py --round 5
