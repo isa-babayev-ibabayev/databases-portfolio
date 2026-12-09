@@ -49,10 +49,10 @@ see [test-results.txt](evidence/test-results.txt).
 
 ## Reproduce the work in PowerShell
 
-Start in the actual portfolio directory:
+Start in your local portfolio directory:
 
 ```powershell
-Set-Location "C:\Users\HP\OneDrive - Azerbaijan Tourism and Management University\Desktop\databases-portfolio"
+Set-Location "C:\path\to\databases-portfolio"
 uv sync
 
 # Round 1: safely validate existing outputs, or create them when absent.
