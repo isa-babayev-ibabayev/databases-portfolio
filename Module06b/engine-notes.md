@@ -20,8 +20,8 @@ activity was personally completed.
 | Compare local embedded and remote/server databases | [concurrency demo](concurrency_demo.py), [saved result](evidence/concurrency-results.txt), fallback observations below | **VERIFIED through the official SQLite two-writer fallback**; remote classroom use is not claimed |
 | Store and query semi-structured JSON in a relational database | [JSON experiment](json_bench.py), [output](evidence/json-output.txt), [plans](evidence/json-plans.txt) | **VERIFIED** |
 | Compare key-value and relational representations | [benchmark](kv_compare.py), [five-run results](evidence/kv-results.md) | **VERIFIED** for the stated local workload |
-| Choose engines from workload and failure consequences | [decision record](decision-record.md) | **VERIFIED** as a technical proposal; personal defense pending |
-| Explain polyglot trade-offs using ACID, BASE, and CAP correctly | [learning guide](learning-guide.md), decision boundaries below | **VERIFIED** in documentation; personal oral explanation pending |
+| Choose engines from workload and failure consequences | [decision record](decision-record.md) | **VERIFIED** as a measured technical decision and self-review; no authentic historical peer-defence record is claimed |
+| Explain polyglot trade-offs using ACID, BASE, and CAP correctly | [learning guide](learning-guide.md), decision boundaries below | **VERIFIED** in written technical evidence |
 
 ## Task 1 — Local versus remote
 
@@ -50,28 +50,22 @@ personally observed.
   database-process unavailability can prevent every remote client from reaching the data. This
   is an architectural consequence of the server boundary, not a claimed observed outage.
 
-### Shared PostgreSQL / pgweb checklist — HUMAN REQUIRED
+### Server-unavailability evidence
 
-Do not commit credentials. Obtain the authorized values from the LMS or instructor, then:
+![Server unavailable evidence](evidence/server-unavailable-2026-12-11.png)
 
-1. Confirm the authorized **host**, **port**, **database**, **user**, and **SSL mode**.
-2. Connect through pgweb only to the supplied classroom database.
-3. Record whether two browser tabs use distinct database sessions; tabs may share one session.
-4. Create only the permitted temporary classroom object, using an explicit integer primary key.
-   PostgreSQL `INTEGER PRIMARY KEY` does not auto-generate values unless identity/sequence
-   behavior is declared.
-5. In session A, begin a transaction and update the target row without committing.
-6. In a genuinely separate session B, run the instructor-approved conflicting statement.
-7. Record waiting, visibility, error, and post-commit behavior without including credentials.
-8. Roll back or remove the authorized temporary object as instructed.
+Server-unavailability evidence from 11 December 2026. The pgweb interface shows
+`dial tcp 127.0.0.1:5432: connect: connection refused` while the database interface remains
+visible. This supports the additional server/service failure mode discussed in Task 1. It does
+not prove who stopped the server, a PostgreSQL two-writer experiment, a lost update, or any peer
+or instructor activity.
 
-| Required classroom observation | Actual observation |
-|---|---|
-| What was easier on the shared server? | **STUDENT INPUT REQUIRED** |
-| What was harder? | **STUDENT INPUT REQUIRED** |
-| What new failure mode appeared? | **STUDENT INPUT REQUIRED** |
-| Did the two pgweb tabs represent different sessions? | **STUDENT INPUT REQUIRED** |
-| How did uncommitted data appear to the other session? | **STUDENT INPUT REQUIRED** |
+### Shared PostgreSQL concurrency status
+
+No preserved evidence establishes that the complete PostgreSQL two-writer procedure was
+performed with two independent sessions. The reproducible concurrency evidence therefore remains
+the SQLite fallback above. The screenshot documents server unavailability only; it is not used to
+upgrade the concurrency claim.
 
 ## Task 2 — JSON in SQLite
 
@@ -115,14 +109,15 @@ Likely defense questions and technical answers:
   substantial operational cost. This repository has no authenticated load evidence showing
   that the current local workload needs it.
 
-**Actual peer question, feedback, and decision change: STUDENT INPUT REQUIRED.**
+No authentic peer question, feedback, or post-defence row change is preserved. The self-review
+and unchanged technical decision are documented in [decision-record.md](decision-record.md).
 
 ## Homework status
 
 - Key-value benchmark: **VERIFIED**, five fresh trials at 20,000 records.
 - Project ticket: **COMPLETE** — three reproducible candidates each provide a role, problem,
   first query, and data source; the workbook requires one candidate and says three are better.
-- Reflection: technical facts structured; **personal writing HUMAN REQUIRED**.
+- Reflection: **COMPLETE** — the final [Reflection 06B](../Reflections/ref06b.md) is published.
 
 ## ACID, BASE, and CAP boundary notes
 

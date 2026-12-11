@@ -1,64 +1,81 @@
-# Module 6b Reflection — Polyglot Persistence
+# Reflection 06b — Polyglot Persistence & the Decision
 
 ## Take-away
 
-The technical evidence shows that a database choice is a workload decision, not a universal
-ranking. In the measured portfolio, DuckDB fits large analytical scans, while SQLite fits the
-constrained operational workflow and the current session-store requirements. JSON is useful
-for variable metadata, but `json_valid()` does not replace a business schema. The local
-two-writer experiment also makes SQLite's one-writer boundary visible.
+The main lesson I took from Module 6B is that choosing a database is not about finding one engine that is “best” for everything. Different workloads need different storage shapes and different trade-offs.
 
-**Personal take-away: STUDENT INPUT REQUIRED.** Rewrite or extend this section in your own words
-after reviewing the evidence.
+For example, the month-end analytical workload from Module 6A worked much better with DuckDB and Parquet, but Module 6B showed that operational data, JSON metadata and session-state lookups have different requirements. I learned that the decision should be based on the workload, the failure modes and actual measurements rather than only on the name of the technology.
+
+If Kortmann could use only one engine, I would choose SQLite because it can support most of the operational workloads with relatively low complexity. The main compromise would be analytical reporting, where DuckDB and Parquet performed much better.
 
 ## What was good?
 
-Verified technical outcomes include 1,000 valid JSON rows, expression-index plan evidence,
-equivalent key-value contents in both backends, and a reproducible lock/retry demonstration.
+I found the JSON experiment useful because it showed that semi-structured data does not always require a separate document database.
 
-**Personal observation: STUDENT INPUT REQUIRED.** State what genuinely worked well for you.
+The vendor metadata could stay inside SQLite as JSON while still being checked with `json_valid`. I could also query fields using `json_extract` and expand JSON objects using `json_each`.
+
+The expression-index experiment was especially useful. The query using exactly the indexed expression used the index, while the `->>` version produced the same logical result but caused a table scan. This helped me understand that two SQL expressions can give the same answer but still lead to different query plans.
+
+I also liked the decision-record exercise because it forced each engine choice to have evidence, a cost and a consequence if the data becomes unavailable or stale.
 
 ## What was difficult?
 
-The main technical trade-off was not simply speed: shelve won the measured individual lookup
-loop, whereas SQLite won the batched write by a large margin and offers stronger operational
-semantics. Separating a local SQLite simulation from a real shared PostgreSQL observation was
-also essential for honest evidence.
+One difficult part was separating the ideas of ACID, BASE and CAP.
 
-**Personal observation: STUDENT INPUT REQUIRED.** Record the part you personally found difficult.
+At first, these terms can sound like three competing database features, but I understood that they describe different problems. ACID describes transaction guarantees. BASE describes a different consistency approach often used in distributed systems, and CAP becomes important when a distributed system experiences a network partition.
+
+Another important point was that CAP does not simply mean “choose any two of three.” During a partition, the important trade-off is between consistency and availability.
+
+The JSON expression-index behavior was also not obvious to me. I might have expected `json_extract(meta, '$.vendor')` and `meta ->> 'vendor'` to use the same index because they return the same vendor value. The query plans showed that SQLite treats them as different expressions for index matching.
 
 ## Exploration and show stoppers
 
-The JSON experiment showed that an indexed `json_extract(...)` expression produced `SEARCH`,
-while the logically equivalent `->>` spelling produced `SCAN`. The first Windows verification
-also exposed that committing a Python `sqlite3.Connection` context does not close its file
-handle; the new scripts now close connections explicitly before replacing or deleting
-temporary files.
+The key-value benchmark gave me an interesting result.
 
-No PostgreSQL credentials or authenticated classroom connection were available. Therefore the
-shared-server observation is intentionally not marked complete.
+For 20,000 records, the saved measurements showed that SQLite was much faster for writing the session records, while `shelve` was faster for the repeated key lookups. This showed me that even a very simple key-value store can perform well for one narrow access pattern.
 
-**Further exploration performed by the student: STUDENT INPUT REQUIRED.**
+However, performance was not the only reason for my final choice. SQLite can also query across session records using SQL, filtering and aggregation. With `shelve`, the application mainly retrieves values by key and would need additional application logic for these kinds of questions.
+
+The SQLite concurrency fallback also demonstrated another limitation. With two independent SQLite connections, one connection started `BEGIN IMMEDIATE` and the second writer received `database is locked`. After the first transaction committed, the second operation could be retried successfully.
+
+This helped me understand that concurrency is not only about whether a database supports multiple connections. The locking model and the way the application handles waiting or retries are also important.
 
 ## Interaction with peers and instructors
 
-**STUDENT INPUT REQUIRED.** Record only the discussion that actually happened: who participated,
-what question or criticism was raised, and whether the decision changed. No peer or instructor
-interaction is claimed by the generated technical work.
+I do not have a preserved record of the peer-defence discussion for Module 6B, so I do not want to invent a conversation or feedback that I cannot verify.
+
+The decision record is technically complete and contains the questions that should be defended, such as which choice duplicates data, what happens when two users write at the same time and which workload has weak evidence.
+
+If I discuss the decision record again, the most useful point for me would be to challenge the choice of SQLite for dashboard sessions. The key-value benchmark shows that `shelve` can be faster for simple lookups, while SQLite offers stronger querying possibilities and a more general data model.
 
 ## How did you verify AI suggestions?
 
-The repository contains executable experiments, saved measured output, query-plan evidence,
-constraint failures, digest/count equivalence checks, and automated tests. These make the
-technical suggestions independently inspectable.
+For this module, I think it was important not to accept an explanation only because it sounded technically correct.
 
-**Student verification process: STUDENT INPUT REQUIRED.** Describe which commands and outputs
-you personally reviewed, and any suggestion you rejected or corrected.
+The JSON behavior was checked using real SQLite queries and `EXPLAIN QUERY PLAN`. The indexed `json_extract` expression produced an index search, while the alternative `->>` expression produced a scan even though both returned the same logical results.
+
+The key-value comparison was also based on measured results instead of only theoretical claims. The test used the same 20,000 session keys and values for both `shelve` and SQLite.
+
+The concurrency fallback was checked using two independent SQLite connections, and the result showed the locking behavior directly.
+
+Automated tests were also used to verify the technical implementation. This helped me use AI as support for explanations while still checking important claims against executable evidence.
 
 ## Help and extra work
 
-Technical automation assisted with implementation, tests, evidence capture, and documentation.
-Human-only classroom PostgreSQL work, peer defense, project selection, and personal reflection
-remain visibly pending.
+In addition to the basic tasks, the Module 6B portfolio contains a reproducible SQLite concurrency fallback because the shared PostgreSQL classroom activity could not be claimed without authentic evidence.
 
-**Additional help or work: STUDENT INPUT REQUIRED.** Add only genuine assistance or activity.
+The JSON implementation also checks invalid JSON instead of only demonstrating valid examples, and the query plans are compared to show whether the expression index is actually used.
+
+For the key-value comparison, the generated `sessions*` files are ignored so that temporary benchmark data is not committed to the repository.
+
+I also completed the project ticket by defining possible users or roles, their problems, a first database query and the source of the required data.
+
+Overall, Module 6B helped me see database design more as a decision process. Instead of asking “Which database is best?”, I now think the better question is: “Which workload am I solving, what evidence supports this choice, and what cost am I accepting?”
+
+## Peer-defence evidence
+
+I do not have a preserved record of an actual peer-defence discussion for Module 6b, so I cannot truthfully name participants, questions, or feedback. Instead, I reviewed the decision record against the defence questions from the module and checked whether every engine choice had a measurement or concrete observation behind it.
+
+## Post-defence decision
+
+No authentic post-defence row change is documented. After reviewing the record myself, I kept the existing choices because they remain consistent with the measured evidence. The main trade-off is the dashboard session-state row: `shelve` was faster for exact-key reads, while SQLite provides relational filtering, aggregation, and a more general operational data model.

@@ -9,7 +9,7 @@ Verified areas:
 - decision-record use of measured Module 6a evidence
 - evidence-file presence and parseability
 - generated database/session ignore rules
-- human-required reflection boundary
+- final Reflection 06B and honest no-preserved-peer-defence status
 - 1,000 valid JSON rows and vendor totals
 - json_extract, `->>`, and json_each results
 - exact-expression index SEARCH and shorthand SCAN
@@ -21,7 +21,7 @@ Verified areas:
 - alternated trial order and invalid argument rejection
 
 ----------------------------------------------------------------------
-Ran 26 tests in 1.121s
+Ran 26 tests in 1.014s
 
 OK
 

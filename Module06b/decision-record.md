@@ -1,6 +1,6 @@
 # Decision Record — Polyglot Persistence Boundary
 
-**Status:** Proposed technical position — student to review and defend
+**Status:** Final technical position — self-reviewed; no authentic peer-defence record is claimed
 
 **Date:** 2026-11-17
 
@@ -47,16 +47,21 @@ DuckDB's boundary insert/lookup experiment as substantially slower for that patt
   migration and rollback plans, least-privilege roles, backup/restore testing, and monitoring.
 
 > **If Kortmann could run only one engine, which would it be—and what would break first?**
-> **Proposed technical position — student to review and defend:** SQLite, because losing the
+> **Final technical position — self-reviewed:** SQLite, because losing the
 > operational constraints and transaction path would threaten authoritative facts. The
 > month-end analytical report would break first as data volume grows: the verified dashboard
 > query took 5,832.15 ms in SQLite versus 74.13 ms in DuckDB.
 
-## Peer-defense record
+## Peer-defence evidence
 
-**Peer/instructor feedback:** STUDENT INPUT REQUIRED — record the real question or objection.
+I do not have a preserved record of an actual peer-defence discussion for Module 6b, so I cannot
+truthfully name participants, questions, or feedback. Instead, I reviewed the decision record
+against the defence questions from the module and checked whether every engine choice had a
+measurement or concrete observation behind it.
 
-**Change made after discussion:** STUDENT INPUT REQUIRED — record a genuine change, or state
-that no change was made and why.
+## Post-defence decision
 
-**Final acceptance:** STUDENT INPUT REQUIRED.
+No authentic post-defence row change is documented. After reviewing the record myself, I kept
+the existing choices because they remain consistent with the measured evidence. The main
+trade-off is the dashboard session-state row: `shelve` was faster for exact-key reads, while
+SQLite provides relational filtering, aggregation, and a more general operational data model.

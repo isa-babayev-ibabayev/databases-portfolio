@@ -146,16 +146,18 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("*.db", ignore)
         self.assertIn("Module06b/sessions*", ignore)
 
-    def test_reflection_marks_human_input(self) -> None:
+    def test_reflection_is_final_and_preserves_honest_peer_status(self) -> None:
         reflection = (ROOT / "Reflections" / "ref06b.md").read_text(encoding="utf-8")
-        self.assertIn("STUDENT INPUT REQUIRED", reflection)
+        self.assertNotIn("STUDENT INPUT REQUIRED", reflection)
+        self.assertIn("The main lesson I took from Module 6B", reflection)
+        self.assertIn("I do not have a preserved record of an actual peer-defence discussion", reflection)
 
     def test_decision_record_uses_measured_module06a_values(self) -> None:
         decision = (MODULE / "decision-record.md").read_text(encoding="utf-8")
         self.assertIn("5,832.15 ms", decision)
         self.assertIn("74.13 ms", decision)
 
-    def test_decision_record_has_all_rows_and_human_boundary(self) -> None:
+    def test_decision_record_has_all_rows_and_honest_defence_status(self) -> None:
         decision = (MODULE / "decision-record.md").read_text(encoding="utf-8")
         for workload in [
             "Month-end analytical report",
@@ -165,7 +167,9 @@ class DocumentationTests(unittest.TestCase):
             "Concurrent multi-user operational service",
         ]:
             self.assertIn(workload, decision)
-        self.assertIn("STUDENT INPUT REQUIRED", decision)
+        self.assertNotIn("STUDENT INPUT REQUIRED", decision)
+        self.assertIn("## Peer-defence evidence", decision)
+        self.assertIn("No authentic post-defence row change is documented", decision)
         self.assertIn("If Kortmann could run only one engine", decision)
 
     def test_evidence_files_are_parseable_or_structured(self) -> None:

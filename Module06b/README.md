@@ -17,8 +17,8 @@ claims below distinguish executable evidence from human-only classroom work.
 |---|---|---|
 | 1. Store **semi-structured data (JSON)** in SQLite and query it with `json_extract`/`json_each` and an **expression index**. | [json_bench.py](json_bench.py), [json-output.txt](evidence/json-output.txt), [json-plans.txt](evidence/json-plans.txt), [json-constraint-tests.txt](evidence/json-constraint-tests.txt) | **VERIFIED** |
 | 2. Implement and evaluate a **key-value access pattern** against SQLite. | [kv_compare.py](kv_compare.py), [kv-results.md](evidence/kv-results.md) | **VERIFIED** for 20,000 local session pairs over five trials |
-| 3. Explain **ACID vs. BASE** and the **CAP theorem** in terms of the systems actually run. | [learning-guide.md](learning-guide.md), [engine-notes.md](engine-notes.md), [concurrency-results.txt](evidence/concurrency-results.txt) | **VERIFIED** in written technical evidence; personal oral explanation pending |
-| 4. Choose an engine per workload and **defend the choice with a measurement**. | [decision-record.md](decision-record.md), [project-ticket.md](project-ticket.md) | **VERIFIED** as a technical proposal; final personal defense/selection pending |
+| 3. Explain **ACID vs. BASE** and the **CAP theorem** in terms of the systems actually run. | [learning-guide.md](learning-guide.md), [engine-notes.md](engine-notes.md), [concurrency-results.txt](evidence/concurrency-results.txt) | **VERIFIED** in written technical evidence |
+| 4. Choose an engine per workload and **defend the choice with a measurement**. | [decision-record.md](decision-record.md), [project-ticket.md](project-ticket.md), [final Reflection 06B](../Reflections/ref06b.md) | **VERIFIED** as a measured decision and self-review; no authentic historical peer-defence record is claimed |
 | 5. Say what changes—and what gets harder—when the same data lives on a **server**. | [engine-notes.md](engine-notes.md), [concurrency_demo.py](concurrency_demo.py), [concurrency-results.txt](evidence/concurrency-results.txt) | **VERIFIED through the workbook's SQLite two-writer fallback**; no PostgreSQL classroom result is claimed |
 
 ## Headline Results
@@ -51,6 +51,10 @@ concurrency path matter here. This conclusion is specific to the measured worklo
 Two independent SQLite connections produced a controlled `database is locked` outcome while
 the first writer held `BEGIN IMMEDIATE`. After that writer committed, the retry succeeded and
 the final counter was 2. This is local fallback evidence, **not a PostgreSQL result**.
+
+[Server-unavailability screenshot](evidence/server-unavailable-2026-12-11.png) records a
+separate connection-refused state. It strengthens the server-failure-mode evidence but does not
+prove the PostgreSQL two-writer activity.
 
 ### Portfolio architecture decision
 
@@ -96,24 +100,24 @@ uv run python -B -m unittest discover -s Module06b/tests -v
 | [json-constraint-tests.txt](evidence/json-constraint-tests.txt) | Positive and negative JSON/STRICT outcomes |
 | [kv-results.md](evidence/kv-results.md) | Five-trial samples, medians, equivalence digest, and limitations |
 | [concurrency-results.txt](evidence/concurrency-results.txt) | Controlled local two-writer outcome |
+| [server-unavailable-2026-12-11.png](evidence/server-unavailable-2026-12-11.png) | Server/service connection-refused evidence; separate from the SQLite concurrency fallback |
 | [test-results.txt](evidence/test-results.txt) | Automated verification output |
 | [tests/test_module06b.py](tests/test_module06b.py) | Assertions for data, plans, equivalence, cleanup, locking, and docs |
 
-## Human-Required Completion Boundary
+## Evidence Boundary
 
-The following items are intentionally not claimed as completed:
+The final [Reflection 06B](../Reflections/ref06b.md) is published. The following historical
+activities are intentionally not claimed as completed:
 
 - authenticated shared PostgreSQL/pgweb observation using LMS/instructor credentials; the
   workbook-authorized SQLite fallback supplies the required Task 1 evidence instead;
 - confirmation that two pgweb tabs represent distinct server sessions, which is not claimed or
   needed for the documented fallback path;
 - real peer or instructor defense and any resulting decision change;
-- personal reflection wording and personal verification account.
 
-The exact classroom checklist and blank observation fields are in
-[engine-notes.md](engine-notes.md). The reflection template is
-[Reflections/ref06b.md](../Reflections/ref06b.md). Credentials, invented observations, and
-fabricated peer activity do not belong in this repository.
+The honest peer-defence status and self-review are recorded in
+[decision-record.md](decision-record.md). Credentials, invented observations, and fabricated
+peer activity do not belong in this repository.
 
 ## Independent Verification Notes
 
