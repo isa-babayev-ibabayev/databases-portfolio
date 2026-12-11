@@ -29,12 +29,14 @@ These are reproducible candidates, not a claim that a final project was selected
   can produce a fast but incorrect report.
 - **First query:** compare monthly output and average sensor value by site, with snapshot age and
   source row-count reconciliation shown alongside the result.
-- **Reproducible data source:** Module 6a's deterministic `seed.py` and export workflow.
+- **Reproducible data source:** Module 6a's deterministic `prepare.py` history builder and
+  `refresh.py` export/validation workflow.
 - **Decision enabled:** which line should receive process-improvement attention, and is the
   evidence fresh enough to trust?
 
-## Selection gate
+## Homework completeness
 
-**Final project selection: STUDENT INPUT REQUIRED.** Choose one real person/problem after
-discussion, then record the genuine reason. Do not present a generated candidate as a
-completed human decision.
+Each candidate provides the required role, decision problem, first query, and reproducible data
+source. The workbook requires one good candidate paragraph and states that three candidates are
+better. Choosing which candidate becomes the later final project is a project-kickoff decision,
+not missing Module 6b homework evidence.

@@ -6,7 +6,7 @@ goal is to choose the minimum architecture that fits each workload and its failu
 
 **Official workbook:** [Module 6b — Polyglot Persistence](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md)
 
-**Workbook revision reviewed:** current raw `main`, 2026-11-17
+**Workbook revision reviewed:** raw `main` at `3d19e31`, 2026-12-11
 
 **Draft boundary:** the workbook marks the material after its learning goals as draft; completion
 claims below distinguish executable evidence from human-only classroom work.
@@ -19,7 +19,7 @@ claims below distinguish executable evidence from human-only classroom work.
 | 2. Implement and evaluate a **key-value access pattern** against SQLite. | [kv_compare.py](kv_compare.py), [kv-results.md](evidence/kv-results.md) | **VERIFIED** for 20,000 local session pairs over five trials |
 | 3. Explain **ACID vs. BASE** and the **CAP theorem** in terms of the systems actually run. | [learning-guide.md](learning-guide.md), [engine-notes.md](engine-notes.md), [concurrency-results.txt](evidence/concurrency-results.txt) | **VERIFIED** in written technical evidence; personal oral explanation pending |
 | 4. Choose an engine per workload and **defend the choice with a measurement**. | [decision-record.md](decision-record.md), [project-ticket.md](project-ticket.md) | **VERIFIED** as a technical proposal; final personal defense/selection pending |
-| 5. Say what changes—and what gets harder—when the same data lives on a **server**. | [engine-notes.md](engine-notes.md), [concurrency_demo.py](concurrency_demo.py), [concurrency-results.txt](evidence/concurrency-results.txt) | **PARTIALLY VERIFIED** — local fallback verified; authenticated PostgreSQL/pgweb observation is human-required |
+| 5. Say what changes—and what gets harder—when the same data lives on a **server**. | [engine-notes.md](engine-notes.md), [concurrency_demo.py](concurrency_demo.py), [concurrency-results.txt](evidence/concurrency-results.txt) | **VERIFIED through the workbook's SQLite two-writer fallback**; no PostgreSQL classroom result is claimed |
 
 ## Headline Results
 
@@ -58,7 +58,7 @@ the final counter was 2. This is local fallback evidence, **not a PostgreSQL res
 - Parquet + DuckDB: rebuildable analytical snapshot and large scans.
 - PostgreSQL: conditional future choice for verified multi-user server requirements.
 
-The [decision record](decision-record.md) uses the student's existing Module 4 and Module 6a
+The [decision record](decision-record.md) uses existing Module 4 and Module 6a
 measurements, records accepted costs, and states what fails when each representation is stale or
 missing.
 
@@ -103,10 +103,11 @@ uv run python -B -m unittest discover -s Module06b/tests -v
 
 The following items are intentionally not claimed as completed:
 
-- authenticated shared PostgreSQL/pgweb observation using LMS/instructor credentials;
-- confirmation that two pgweb tabs represent distinct server sessions;
+- authenticated shared PostgreSQL/pgweb observation using LMS/instructor credentials; the
+  workbook-authorized SQLite fallback supplies the required Task 1 evidence instead;
+- confirmation that two pgweb tabs represent distinct server sessions, which is not claimed or
+  needed for the documented fallback path;
 - real peer or instructor defense and any resulting decision change;
-- final project-ticket selection with a real person/problem;
 - personal reflection wording and personal verification account.
 
 The exact classroom checklist and blank observation fields are in

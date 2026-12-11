@@ -4,7 +4,7 @@
 
 The implementation follows the current raw `main` version of the official
 [Module 6b workbook](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md),
-reviewed on 2026-11-17. That revision sets the key-value workload to 20,000 records,
+reviewed again at raw `main` commit `3d19e31` on 2026-12-11. That revision sets the key-value workload to 20,000 records,
 requires JSON query/plan evidence, and distinguishes shared PostgreSQL classroom work from
 the local SQLite fallback. An older rendered/cached presentation showed a 50,000-record
 variant. The current raw source controls this portfolio evidence.
@@ -17,7 +17,7 @@ activity was personally completed.
 
 | Official learning goal | Evidence | Status |
 |---|---|---|
-| Compare local embedded and remote/server databases | [concurrency demo](concurrency_demo.py), [saved result](evidence/concurrency-results.txt), server checklist below | **PARTIALLY VERIFIED** — local behavior verified; remote classroom observation pending |
+| Compare local embedded and remote/server databases | [concurrency demo](concurrency_demo.py), [saved result](evidence/concurrency-results.txt), fallback observations below | **VERIFIED through the official SQLite two-writer fallback**; remote classroom use is not claimed |
 | Store and query semi-structured JSON in a relational database | [JSON experiment](json_bench.py), [output](evidence/json-output.txt), [plans](evidence/json-plans.txt) | **VERIFIED** |
 | Compare key-value and relational representations | [benchmark](kv_compare.py), [five-run results](evidence/kv-results.md) | **VERIFIED** for the stated local workload |
 | Choose engines from workload and failure consequences | [decision record](decision-record.md) | **VERIFIED** as a technical proposal; personal defense pending |
@@ -35,6 +35,20 @@ the final counter was 2. The temporary directory was removed.
 
 This is evidence of a local SQLite write-lock boundary. It is **not** evidence of PostgreSQL
 MVCC, shared-server latency, pgweb behavior, user/role isolation, or classroom concurrency.
+
+### Three observations from the official fallback
+
+These observations are limited to the executed SQLite fallback and the server boundary it is
+designed to illustrate. They do not claim that a PostgreSQL outage or classroom connection was
+personally observed.
+
+- **One thing easier locally:** the embedded database was reproducible without a server process,
+  network connection, credentials, or remote administration.
+- **One thing harder locally:** a second writer could not begin while the first held
+  `BEGIN IMMEDIATE`; it waited, received `database is locked`, and required an explicit retry.
+- **One new server failure mode:** after moving the same workload behind a server, network or
+  database-process unavailability can prevent every remote client from reaching the data. This
+  is an architectural consequence of the server boundary, not a claimed observed outage.
 
 ### Shared PostgreSQL / pgweb checklist — HUMAN REQUIRED
 
@@ -106,7 +120,8 @@ Likely defense questions and technical answers:
 ## Homework status
 
 - Key-value benchmark: **VERIFIED**, five fresh trials at 20,000 records.
-- Project ticket: three reproducible candidates prepared; **final selection HUMAN REQUIRED**.
+- Project ticket: **COMPLETE** — three reproducible candidates each provide a role, problem,
+  first query, and data source; the workbook requires one candidate and says three are better.
 - Reflection: technical facts structured; **personal writing HUMAN REQUIRED**.
 
 ## ACID, BASE, and CAP boundary notes

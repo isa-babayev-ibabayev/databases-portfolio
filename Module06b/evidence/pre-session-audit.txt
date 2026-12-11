@@ -2,7 +2,7 @@ Module 6b pre-session audit
 Date: 2026-11-17 (Europe/Berlin)
 
 Repository root:
-C:\Users\HP\OneDrive - Azerbaijan Tourism and Management University\Desktop\databases-portfolio
+[local repository path omitted from published evidence]
 
 Remote:
 origin  https://github.com/isa-babayev-ibabayev/databases-portfolio.git
