@@ -2,7 +2,7 @@ Module 6a initial audit
 Run: 2026-11-12
 
 Repository root:
-C:/Users/HP/OneDrive - Azerbaijan Tourism and Management University/Desktop/databases-portfolio
+[local repository path omitted for privacy]
 
 Remote:
 origin https://github.com/isa-babayev-ibabayev/databases-portfolio.git (fetch/push)

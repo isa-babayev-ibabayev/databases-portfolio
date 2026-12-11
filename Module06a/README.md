@@ -135,8 +135,7 @@ business question.
 ## Academic status
 
 All six technical rounds, core Zstandard homework, intense-track refresh, and
-three optional stretchers are implemented and recorded. The six nearest-pod
-discussions and a personal reflection remain
-student classroom actions; no conversation or personal reaction has been
-invented. [ref06a.md](../Reflections/ref06a.md) is therefore a truthful draft
-structure with technical facts and explicit student-input placeholders.
+three optional stretchers are implemented and recorded. The final personal
+reflection is published in [ref06a.md](../Reflections/ref06a.md). It honestly
+notes that no preserved record of the six nearest-pod discussions is available,
+so no conversation details have been invented.
