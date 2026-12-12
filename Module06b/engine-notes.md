@@ -20,7 +20,7 @@ activity was personally completed.
 | Compare local embedded and remote/server databases | [concurrency demo](concurrency_demo.py), [saved result](evidence/concurrency-results.txt), fallback observations below | **VERIFIED through the official SQLite two-writer fallback**; remote classroom use is not claimed |
 | Store and query semi-structured JSON in a relational database | [JSON experiment](json_bench.py), [output](evidence/json-output.txt), [plans](evidence/json-plans.txt) | **VERIFIED** |
 | Compare key-value and relational representations | [benchmark](kv_compare.py), [five-run results](evidence/kv-results.md) | **VERIFIED** for the stated local workload |
-| Choose engines from workload and failure consequences | [decision record](decision-record.md) | **VERIFIED** as a measured technical decision and self-review; no authentic historical peer-defence record is claimed |
+| Choose engines from workload and failure consequences | [decision record](decision-record.md) | **VERIFIED** as a measured technical decision with a documented Isa–Sanjay portfolio comparison; no separate preserved live peer-defence conversation is claimed |
 | Explain polyglot trade-offs using ACID, BASE, and CAP correctly | [learning guide](learning-guide.md), decision boundaries below | **VERIFIED** in written technical evidence |
 
 ## Task 1 — Local versus remote
@@ -109,8 +109,11 @@ Likely defense questions and technical answers:
   substantial operational cost. This repository has no authenticated load evidence showing
   that the current local workload needs it.
 
-No authentic peer question, feedback, or post-defence row change is preserved. The self-review
-and unchanged technical decision are documented in [decision-record.md](decision-record.md).
+I compared my decision record with Sanjay’s published Module 6B work. Both records make similar
+workload-based choices, especially using SQLite for operational work and separating analytical
+reporting. This is a documented portfolio comparison, not a claim that a separate live
+peer-defence conversation occurred. The unchanged post-comparison decision is documented in
+[decision-record.md](decision-record.md).
 
 ## Homework status
 

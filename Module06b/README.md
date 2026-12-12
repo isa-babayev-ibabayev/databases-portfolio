@@ -18,8 +18,23 @@ claims below distinguish executable evidence from human-only classroom work.
 | 1. Store **semi-structured data (JSON)** in SQLite and query it with `json_extract`/`json_each` and an **expression index**. | [json_bench.py](json_bench.py), [json-output.txt](evidence/json-output.txt), [json-plans.txt](evidence/json-plans.txt), [json-constraint-tests.txt](evidence/json-constraint-tests.txt) | **VERIFIED** |
 | 2. Implement and evaluate a **key-value access pattern** against SQLite. | [kv_compare.py](kv_compare.py), [kv-results.md](evidence/kv-results.md) | **VERIFIED** for 20,000 local session pairs over five trials |
 | 3. Explain **ACID vs. BASE** and the **CAP theorem** in terms of the systems actually run. | [learning-guide.md](learning-guide.md), [engine-notes.md](engine-notes.md), [concurrency-results.txt](evidence/concurrency-results.txt) | **VERIFIED** in written technical evidence |
-| 4. Choose an engine per workload and **defend the choice with a measurement**. | [decision-record.md](decision-record.md), [project-ticket.md](project-ticket.md), [final Reflection 06B](../Reflections/ref06b.md) | **VERIFIED** as a measured decision and self-review; no authentic historical peer-defence record is claimed |
+| 4. Choose an engine per workload and **defend the choice with a measurement**. | [decision-record.md](decision-record.md), [project-ticket.md](project-ticket.md), [final Reflection 06B](../Reflections/ref06b.md) | **VERIFIED** as a measured decision with a documented Isa–Sanjay portfolio comparison; no separate preserved live peer-defence conversation is claimed |
 | 5. Say what changes—and what gets harder—when the same data lives on a **server**. | [engine-notes.md](engine-notes.md), [concurrency_demo.py](concurrency_demo.py), [concurrency-results.txt](evidence/concurrency-results.txt) | **VERIFIED through the workbook's SQLite two-writer fallback**; no PostgreSQL classroom result is claimed |
+
+## Completion Status
+
+| Item | Status |
+|---|---|
+| Technical Module 6B work | **COMPLETE** |
+| Reflection 06B | **COMPLETE** |
+| Decision record | **COMPLETE** |
+| Isa–Sanjay documented portfolio comparison | **COMPLETE — DOCUMENTED COMPARISON** |
+| Post-comparison decision | **DOCUMENTED — existing choices retained** |
+| Server-unavailability evidence | **PUBLISHED** |
+| Automated verification | **PASSING — 26 tests** |
+
+**Peer comparison:** completed through comparison of Isa’s and Sanjay’s published Module 6B
+decision evidence; no separate preserved live peer-defence conversation is claimed.
 
 ## Headline Results
 
@@ -113,15 +128,15 @@ activities are intentionally not claimed as completed:
   workbook-authorized SQLite fallback supplies the required Task 1 evidence instead;
 - confirmation that two pgweb tabs represent distinct server sessions, which is not claimed or
   needed for the documented fallback path;
-- real peer or instructor defense and any resulting decision change;
+- a separate live cross-pod peer-defence conversation and its questions or feedback;
 
-The honest peer-defence status and self-review are recorded in
-[decision-record.md](decision-record.md). Credentials, invented observations, and fabricated
-peer activity do not belong in this repository.
+The documented Isa–Sanjay portfolio comparison and unchanged post-comparison decision are
+recorded in [decision-record.md](decision-record.md). Credentials, invented observations, and
+fabricated live peer activity do not belong in this repository.
 
 ## Independent Verification Notes
 
-The initial implementation audit found no earlier Module 6b folder. `Module06a` was preserved;
+Repository history contains no earlier Module 6b folder. `Module06a` was preserved;
 on Windows, `Module06A` resolves to that same directory rather than a second copy. The unrelated
 untracked root `main.py` predates this work and remains untouched. Full details are saved in the
 [pre-session audit](evidence/pre-session-audit.txt).

@@ -42,11 +42,11 @@ This helped me understand that concurrency is not only about whether a database 
 
 ## Interaction with peers and instructors
 
-I do not have a preserved record of the peer-defence discussion for Module 6B, so I do not want to invent a conversation or feedback that I cannot verify.
+I compared my published Module 6B decision record with Sanjay’s published Module 6B work. We made similar workload-based choices, especially using SQLite for operational work and separating analytical reporting. This was a documented portfolio comparison; I do not have a preserved record of a separate live peer-defence conversation.
 
 The decision record is technically complete and contains the questions that should be defended, such as which choice duplicates data, what happens when two users write at the same time and which workload has weak evidence.
 
-If I discuss the decision record again, the most useful point for me would be to challenge the choice of SQLite for dashboard sessions. The key-value benchmark shows that `shelve` can be faster for simple lookups, while SQLite offers stronger querying possibilities and a more general data model.
+The most useful comparison point was the choice of SQLite for dashboard sessions. The key-value benchmark shows that `shelve` can be faster for simple lookups, while SQLite offers stronger querying possibilities and a more general data model.
 
 ## How did you verify AI suggestions?
 
@@ -74,8 +74,8 @@ Overall, Module 6B helped me see database design more as a decision process. Ins
 
 ## Peer-defence evidence
 
-I do not have a preserved record of an actual peer-defence discussion for Module 6b, so I cannot truthfully name participants, questions, or feedback. Instead, I reviewed the decision record against the defence questions from the module and checked whether every engine choice had a measurement or concrete observation behind it.
+I compared my Module 6B decision record with Sanjay’s published Module 6B work. We made similar workload-based choices, especially using SQLite for operational work and separating analytical reporting. I do not have a preserved record of a separate live peer-defence conversation, so I am only recording the documented comparison.
 
 ## Post-defence decision
 
-No authentic post-defence row change is documented. After reviewing the record myself, I kept the existing choices because they remain consistent with the measured evidence. The main trade-off is the dashboard session-state row: `shelve` was faster for exact-key reads, while SQLite provides relational filtering, aggregation, and a more general operational data model.
+After comparing the two records, I kept my existing choices. The main trade-off remains the session-state row: `shelve` was faster for exact-key reads, while SQLite provides SQL filtering, aggregation, and a more general operational data model.

@@ -1,6 +1,7 @@
 # Decision Record — Polyglot Persistence Boundary
 
-**Status:** Final technical position — self-reviewed; no authentic peer-defence record is claimed
+**Status:** Final technical position — documented Isa–Sanjay portfolio comparison complete; no
+separate preserved live peer-defence conversation is claimed
 
 **Date:** 2026-11-17
 
@@ -47,21 +48,20 @@ DuckDB's boundary insert/lookup experiment as substantially slower for that patt
   migration and rollback plans, least-privilege roles, backup/restore testing, and monitoring.
 
 > **If Kortmann could run only one engine, which would it be—and what would break first?**
-> **Final technical position — self-reviewed:** SQLite, because losing the
+> **Final technical position — retained after documented comparison:** SQLite, because losing the
 > operational constraints and transaction path would threaten authoritative facts. The
 > month-end analytical report would break first as data volume grows: the verified dashboard
 > query took 5,832.15 ms in SQLite versus 74.13 ms in DuckDB.
 
 ## Peer-defence evidence
 
-I do not have a preserved record of an actual peer-defence discussion for Module 6b, so I cannot
-truthfully name participants, questions, or feedback. Instead, I reviewed the decision record
-against the defence questions from the module and checked whether every engine choice had a
-measurement or concrete observation behind it.
+I compared my Module 6B decision record with Sanjay’s published Module 6B work. We made similar
+workload-based choices, especially using SQLite for operational work and separating analytical
+reporting. I do not have a preserved record of a separate live peer-defence conversation, so I am
+only recording the documented comparison.
 
 ## Post-defence decision
 
-No authentic post-defence row change is documented. After reviewing the record myself, I kept
-the existing choices because they remain consistent with the measured evidence. The main
-trade-off is the dashboard session-state row: `shelve` was faster for exact-key reads, while
-SQLite provides relational filtering, aggregation, and a more general operational data model.
+After comparing the two records, I kept my existing choices. The main trade-off remains the
+session-state row: `shelve` was faster for exact-key reads, while SQLite provides SQL filtering,
+aggregation, and a more general operational data model.
