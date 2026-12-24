@@ -19,7 +19,7 @@ My goal is to understand how databases work, learn to use SQL, and apply databas
 - [Module 05 — Normalization vs. Denormalization](Module05/README.md)
 - [Module 06a — The Analytical Engine (DuckDB)](Module06a/README.md)
 - [Module 06b — Polyglot Persistence & the Decision](Module06b/README.md)
-- [Module 07 — Final Project: MachineX](Module07/)
+- [Module 07 — Final Project: MachineX](Module07/) · [Reflection 7](Reflections/ref07.md)
 
 ## Final Team Project
 
