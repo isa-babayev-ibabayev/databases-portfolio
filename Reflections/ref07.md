@@ -4,6 +4,8 @@
 
 **Team members and responsibilities:** [MachineX team](https://github.com/Emannual20/Databases-Final-Project-Repository/blob/main/MachineX-schema/docs/team.md)
 
+**Project ticket:** [https://github.com/isa-babayev-ibabayev/databases-portfolio/blob/main/Module06b/project-ticket.md](https://github.com/isa-babayev-ibabayev/databases-portfolio/blob/main/Module06b/project-ticket.md)
+
 ## My Role and Contribution
 
 - **Role:** Interface developer, frontend development and data visualization.
