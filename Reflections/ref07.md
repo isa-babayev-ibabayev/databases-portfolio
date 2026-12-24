@@ -2,6 +2,8 @@
 
 **Team repository:** [Databases-Final-Project-Repository](https://github.com/Emmanual20/Databases-Final-Project-Repository/tree/main)
 
+**Team members and responsibilities:** [MachineX team](https://github.com/Emannual20/Databases-Final-Project-Repository/blob/main/MachineX-schema/docs/team.md)
+
 ## My Role and Contribution
 
 - **Role:** Interface developer, frontend development and data visualization.
