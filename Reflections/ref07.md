@@ -1,70 +1,59 @@
-# Reflection 7 — Final Project: MachineX
+# Reflection 07 — Final Project: MachineX
 
-**Team repository:** [Databases-Final-Project-Repository](https://github.com/Emmanual20/Databases-Final-Project-Repository/tree/main)
+## Take-away
 
-**Team members and responsibilities:** [MachineX team](https://github.com/Emannual20/Databases-Final-Project-Repository/blob/main/MachineX-schema/docs/team.md)
+**What do you want to remember? What would be your advice to your past self?**
 
-**Project ticket:** [https://github.com/isa-babayev-ibabayev/databases-portfolio/blob/main/Module06b/project-ticket.md](https://github.com/isa-babayev-ibabayev/databases-portfolio/blob/main/Module06b/project-ticket.md)
+As the interface owner and Pod C lead, I learned that a visually impressive application is not necessarily a technically reliable application. Every dashboard, chart and analytical result must accurately represent the underlying database. My advice to my past self would be to verify database integration from the beginning, document engineering decisions continuously and divide large implementations into smaller, more reviewable commits.
 
-## My Role and Contribution
+## What was good?
 
-- **Role:** Interface developer, frontend development and data visualization.
-- **Main responsibility:** Transforming the underlying database and analytical results into an interactive, user-friendly industrial maintenance platform.
-- **Contribution:** Developing the MachineX interface, including management dashboards, machine monitoring, historical sensor analytics, predictive maintenance, risk visualization and interactive machine exploration.
-- **Integration:** Connecting frontend components with backend services and database-driven results.
+**Which measurement, circuit, or explanation worked well — and why?**
 
-## Engineering Decision Log
+One of my most successful engineering decisions was keeping the extended MachineX application separate from the original team database while using the same `queries.sql` file for both interfaces. This allowed me to extend the application without modifying the original database structure.
 
-| Decision                                      | Alternatives considered                  | Reason                                                                              |
-| --------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------- |
-| Interactive management dashboard              | Static reports                           | Enables users to explore machine conditions and operational indicators efficiently. |
-| Database-driven visualizations                | Hardcoded demonstration data             | Ensures that displayed information reflects the underlying database records.        |
-| Interactive filtering and machine exploration | Separate static pages                    | Allows users to investigate individual machines, locations and historical records.  |
-| Time-series sensor visualization              | Raw numerical tables                     | Makes changes in voltage, rotation, pressure and vibration easier to identify.      |
-| Rule-based maintenance alerts                 | Manual inspection of sensor records      | Helps identify abnormal machine behaviour and supports maintenance decisions.       |
-| Interactive 3D visualization                  | Conventional 2D illustrations            | Provides a more intuitive representation of industrial machines.                    |
-| Separation of frontend and backend logic      | Direct database access from the frontend | Improves maintainability, security and separation of responsibilities.              |
+The final project audit confirmed that all ten official queries returned identical results and that 51 out of 51 independent comparisons between the application and database results were correct. This demonstrated that the interface was not simply visually functional but also consistent with the underlying data.
 
-## AI Verification
+## What was difficult?
 
-- **Verification question:** Do AI-assisted interface implementations accurately represent the underlying database records and analytical results?
-- **Verification approach:** Interface testing, comparison of displayed information with database results, inspection of backend responses and review of implemented features.
-- **Important consideration:** A visually attractive interface does not necessarily mean that its data is accurate. Database integration, calculations and filtering must also be verified.
+**Where did you struggle? What was the root cause?**
 
-AI-assisted development supported implementation, debugging and interface improvements. However, the generated code and displayed results required independent verification.
+One of the biggest technical challenges was integrating two different maintenance alert systems into the same application. The original uniqueness rule did not distinguish between alert sources, which prevented both systems from independently reporting an issue for the same machine.
 
-## Challenges and Learning Outcomes
+I addressed this by implementing source-aware alert integration, allowing one active alert per source. This solution, documented in commit `dcefe57`, helped me understand how database constraints can directly influence application behaviour.
 
-One of the main challenges was transforming complex industrial data into meaningful and understandable visual information. The system needed to present machine conditions, historical sensor measurements and maintenance information without overwhelming the user.
+## Exploration and show stoppers
 
+**Was there any good or fun “struggling” or exploration? Anything where you should reach out to peers or instructors?**
 
+I particularly enjoyed developing interactive industrial visualizations using ECharts, Tabulator, FullCalendar and Three.js. Creating an interactive 3D factory representation from database information was an interesting opportunity to combine industrial engineering with software development.
 
-Another challenge was ensuring consistency between the frontend, backend and database. This helped me understand the importance of reliable queries, data integrity, efficient data retrieval and clear application architecture.
+I also implemented machine lifecycle and supply network visualizations, which were later removed from the interface following group feedback in favour of a simpler user experience. One remaining question for the team is agreeing on a consistent vibration alert threshold.
 
+## Interaction with peers and instructors
 
+**Who did you work with, what did you learn from them, and what did you give back?**
 
-Through this project, I improved my understanding of:
+I worked with Rayan Slassi, whose initial interface and predictive maintenance algorithm provided the foundation for my extended application. I also integrated Aron's database-trigger-based alert system and collaborated with Sanjay on project integration.
 
-- Database-driven application development.
-- Frontend and backend integration.
-- Industrial data visualization.
-- Interactive dashboard development.
-- Predictive maintenance concepts.
-- Application testing and AI-assisted development.
-- Collaborative software development using Git and GitHub.
+I learned how independently developed database components, analytical algorithms and interfaces can be combined into a functional application. In return, I contributed an interactive interface that made the team's database operations and analytical results accessible and understandable to users.
 
-## Personal Reflection
+## How did you verify AI suggestions?
 
-As an Industrial Engineering student, I found this project particularly valuable because it combined database technologies with real-world industrial applications.
+**What did you ask an AI, and how did you check the answer against a datasheet, a measurement, a packet capture, or a live test? Where was it wrong?**
 
+I used Claude Code to assist with interface implementation, alert integration, debugging and testing. One problem identified during verification was that cached analytical results could become outdated because the cache key did not account for database changes recorded in the write-ahead log.
 
+Another issue involved conflicting alert rule identifiers. These problems were investigated through source-code inspection and automated regression tests, including `test_result_cache.py` and `test_team_alert_rules.py`.
 
-Before this project, I primarily understood databases as systems for storing, retrieving and managing information. MachineX demonstrated how databases can also support operational monitoring, maintenance planning and engineering decision-making.
+The final audit reported 291 backend tests with one documented skip, alongside 21 successful browser tests out of 22. The remaining browser test passed when repeated independently. This reinforced my understanding that AI-generated code must be verified through actual execution and reproducible evidence.
 
+## Help and extra work
 
+**Who helped you, and was it valuable? Who did you help? Did you present, implement, make a PR, or fix something crucial for the class?**
 
-My contribution focused on bridging the gap between complex database structures and practical user interaction. I learned that an effective industrial information system requires not only a reliable database but also an intuitive interface that transforms raw data into actionable information.
+Sanjay provided valuable assistance by restoring my interface implementation after files were lost during a merge, as documented in commit `dc8066b`. Rayan's initial implementation also helped establish the foundation for my work.
 
+Beyond my primary interface responsibilities, I contributed database integration, authentication, role-based access, maintenance workflows and interface testing. My final interface implementation was integrated into the team repository through [Pull Request #12](https://github.com/Emannual20/Databases-Final-Project-Repository/pull/12).
 
-
-Overall, MachineX strengthened both my technical skills and my understanding of how database-driven applications can contribute to industrial digitalization and Industry 4.0.
+This project strengthened my ability to connect database engineering, software development and practical industrial maintenance requirements.
